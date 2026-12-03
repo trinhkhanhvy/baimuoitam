@@ -1,0 +1,677 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HSK 4 · Bài 18 科技与世界</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* Layout: lớp học — thanh trên chọn chế độ, cột trái chọn phần, khung chính là "bảng" dạy/ôn */
+:root{
+  --paper:#F5F6F3; --card:#FFFFFF; --ink:#1D2633; --muted:#5E6875; --line:#DCE0DA;
+  --seal:#B83A26; --seal-soft:#F6E3DE; --jade:#2D7A62; --jade-soft:#DDF0E8; --amber:#A86A12; --amber-soft:#F7ECD8;
+  --shade:#EEF0EC;
+  --hz:"Noto Serif SC","Songti SC","SimSun",serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12161C; --card:#1B2129; --ink:#E7E9EC; --muted:#9AA3AE; --line:#2E3640;
+  --seal:#E2705A; --seal-soft:#3A221E; --jade:#5CC29F; --jade-soft:#17322A; --amber:#E0A84E; --amber-soft:#33281A; --shade:#232A33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161C; --card:#1B2129; --ink:#E7E9EC; --muted:#9AA3AE; --line:#2E3640;
+  --seal:#E2705A; --seal-soft:#3A221E; --jade:#5CC29F; --jade-soft:#17322A; --amber:#E0A84E; --amber-soft:#33281A; --shade:#232A33; color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+.hz{font-family:var(--hz)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.seal{display:inline-grid;place-items:center;width:50px;height:40px;border-radius:6px;background:var(--seal);color:#fff;font-family:var(--hz);font-weight:700;font-size:1rem;letter-spacing:.05em;flex:none;align-self:center}
+.brand b{font-family:var(--hz);font-size:1.15rem}
+.brand small{color:var(--muted);font-size:.8rem}
+.modes{display:flex;background:var(--shade);border-radius:10px;padding:3px;gap:3px;margin-left:auto}
+.modes button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.modes button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tools{display:flex;gap:6px}
+.tools button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font-size:.85rem}
+
+/* shell */
+.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding-block:24px 64px}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;display:flex;flex-direction:column;gap:4px}
+.side .lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 8px}
+.side button{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px}
+.side button .n{font-family:var(--hz);font-weight:700;color:var(--seal);min-width:2.2em}
+.side button span.t{font-size:.86rem;color:var(--muted);line-height:1.35}
+.side button.on{background:var(--card);box-shadow:inset 3px 0 0 var(--seal)}
+.side button.on span.t{color:var(--ink)}
+main{min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--seal);border-bottom-color:var(--seal)}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.6rem}
+h2{font-size:1.25rem}
+h3{font-size:1rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--seal);font-weight:600}
+.lead{color:var(--muted);margin:.4rem 0 1.2rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* vocab chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;display:flex;gap:6px;align-items:baseline}
+.chip .hz{font-size:1.1rem}
+.chip small{color:var(--muted);font-size:.75rem}
+.chip.on{border-color:var(--seal);background:var(--seal-soft)}
+.star{color:var(--seal)}
+
+/* word card */
+.word-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px dashed var(--line);margin-bottom:6px}
+.big{font-family:var(--hz);font-size:3.6rem;line-height:1;font-weight:700}
+.word-head .py{font-size:1.25rem;color:var(--seal);font-weight:600}
+.word-head .mean{color:var(--muted)}
+.speak{border:1px solid var(--line);background:var(--shade);border-radius:999px;width:34px;height:34px;display:inline-grid;place-items:center;flex:none;font-size:.9rem}
+.speak.sm{width:26px;height:26px;font-size:.72rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--seal-soft);color:var(--seal)}
+.tag.out{background:var(--amber-soft);color:var(--amber)}
+.rows{display:grid;grid-template-columns:170px minmax(0,1fr);}
+.rows>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.rows>.k{font-weight:600;color:var(--seal);font-size:.88rem;padding-right:12px}
+.rows>div:nth-last-child(-n+2){border-bottom:0}
+ul.clean{margin:0;padding-left:1.1em}
+ul.clean li{margin:2px 0}
+.coll{display:flex;flex-wrap:wrap;gap:6px}
+.coll span{background:var(--shade);border-radius:6px;padding:3px 9px;font-size:.92rem}
+.ex{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.ex .num{color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.2em}
+.ex .hz{font-size:1.18rem;line-height:1.75}
+.review{font-style:italic;color:var(--muted);font-size:.92rem}
+.nav-pn{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 16px;font-weight:600}
+.btn.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* translation box */
+.tr{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:var(--paper)}
+.tr .vn{margin-bottom:8px}
+.tr textarea{width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font-family:var(--hz);font-size:1.1rem;resize:vertical}
+.tr .act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.fb{margin-top:8px;border-radius:8px;padding:10px 12px;font-size:.93rem}
+.fb.good{background:var(--jade-soft);color:var(--jade)}
+.fb.mid{background:var(--amber-soft);color:var(--amber)}
+.fb.bad{background:var(--seal-soft);color:var(--seal)}
+.fb .ans{font-family:var(--hz);font-size:1.12rem;color:var(--ink);display:block;margin-top:4px}
+
+/* tables */
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--shade);font-weight:600}
+td.hzc{font-family:var(--hz);font-size:1.05rem}
+
+/* exercises */
+.qcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
+.qcard .q{font-size:1.08rem;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;text-align:left;font-size:1rem}
+.opt.hzo{font-family:var(--hz);font-size:1.08rem}
+.opt.right{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.opt.wrong{background:var(--seal-soft);border-color:var(--seal);color:var(--seal)}
+.expl{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border:1px dashed var(--line);border-radius:8px;margin-bottom:8px}
+.tok{font-family:var(--hz);font-size:1.08rem;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px}
+.tokens.target{background:var(--paper)}
+
+/* text */
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tg{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.86rem}
+.tg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .sp{font-family:var(--hz);font-weight:700;color:var(--seal);white-space:nowrap}
+.line .zh{font-family:var(--hz);font-size:1.22rem;line-height:1.8}
+.line .pyl{color:var(--muted);font-size:.9rem}
+.line .vnl{font-style:italic;font-size:.93rem}
+.hl{background:linear-gradient(transparent 60%,var(--amber-soft) 60%);font-weight:700}
+
+/* review */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:22px}
+.game{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.game b{font-size:1rem}
+.game small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.game .gi{font-family:var(--hz);font-size:1.5rem;color:var(--seal);font-weight:700}
+.game.on{border-color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal)}
+.filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.filter .lab{font-size:.85rem;color:var(--muted);margin-right:4px}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.score b{color:var(--ink)}
+.bar{height:6px;background:var(--shade);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--jade);transition:width .3s}
+.flash{perspective:1200px;max-width:520px;margin:0 auto}
+.flash-in{position:relative;height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash-in.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.match{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{min-height:78px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;font-size:.92rem;display:grid;place-items:center;text-align:center}
+.tile.hzt{font-family:var(--hz);font-size:1.4rem}
+.tile.sel{border-color:var(--amber);background:var(--amber-soft)}
+.tile.done{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);cursor:default}
+.tile.err{background:var(--seal-soft);border-color:var(--seal)}
+.speed{text-align:center;padding:20px}
+.speed .big{font-size:4rem}
+.speed .m{font-size:1.25rem;margin:10px 0 18px}
+.speed .btns{display:flex;gap:12px;justify-content:center}
+.speed .btns .btn{min-width:120px;padding:12px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.note{font-size:.85rem;color:var(--muted)}
+.hidden-ans{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.hidden-ans.show{filter:none}
+
+.sidetog{border:1px solid var(--line);background:var(--card);border-radius:8px;width:36px;height:36px;display:inline-grid;place-items:center;flex:none;font-size:1rem}
+.shell{transition:grid-template-columns .25s}
+.shell.collapsed{grid-template-columns:60px minmax(0,1fr)}
+.shell.collapsed .side .lbl,.shell.collapsed .side span.t{display:none}
+.shell.collapsed .side button{justify-content:center;padding:8px 0}
+.shell.collapsed .side button .n{min-width:0}
+.side .fold{justify-content:flex-start;color:var(--muted);font-size:.8rem;border:1px dashed var(--line);margin-bottom:6px}
+.scard{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.scard .sh{display:flex;gap:12px;align-items:baseline;padding:12px 16px;background:var(--shade);border-bottom:1px solid var(--line)}
+.scard .sh .no{font-family:var(--hz);font-weight:700;color:var(--seal)}
+.scard .sh .f{font-family:var(--hz);font-size:1.12rem;font-weight:700}
+.scard .sb{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.scard .use{border-left:3px solid var(--seal);padding-left:10px}
+.apply{background:var(--paper);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.apply .lab{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--jade);font-weight:700}
+@media (max-width:860px){
+  .shell.collapsed{grid-template-columns:minmax(0,1fr)}
+  .shell.collapsed .side{display:none}
+  .side .fold{display:none}
+  .shell{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:14px 48px}
+  .side{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .side .lbl{display:none}
+  .side button{flex:none;flex-direction:column;gap:0;padding:6px 10px;background:var(--card);border:1px solid var(--line)}
+  .side button span.t{display:none}
+  .side button.on{box-shadow:none;border-color:var(--seal)}
+  .rows{grid-template-columns:minmax(0,1fr)}
+  .rows>.k{border-bottom:0;padding-bottom:0}
+  .match{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .big{font-size:2.8rem}
+  .modes{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.flash-in,.bar i{transition:none}}
+</style>
+
+<header class="top"><div class="top-in wrap">
+  <button class="sidetog" id="sidetog" aria-label="Thu gọn hoặc mở cột bài học" title="Thu gọn / mở cột bên trái">☰</button>
+  <div class="brand"><span class="seal" id="seal"></span><div><b id="brand-zh"></b><br><small id="brand-vn"></small></div></div>
+  <div class="modes" role="tablist">
+    <button id="m-teach" data-mode="teach">Dạy học</button>
+    <button id="m-review" data-mode="review">Ôn tập &amp; Bài tập</button>
+  </div>
+  <div class="tools">
+    <button id="fs-dn" title="Thu nhỏ chữ">A−</button>
+    <button id="fs-up" title="Phóng to chữ (trình chiếu)">A+</button>
+  </div>
+</div></header>
+
+<div class="shell wrap">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const DATA = {"p1":{"title":"Phần 1 · 课文 1 · Vương Tĩnh giới thiệu sách cho Tôn Nguyệt","names":[["孙月","Sūn Yuè","Tôn Nguyệt (tên người)"],["王静","Wáng Jìng","Vương Tĩnh (tên người)"],["《十万个为什么》","Shí Wàn Ge Wèi Shénme","“Mười vạn câu hỏi vì sao” (bộ sách khoa học thiếu nhi)"],["《新十万个为什么》","Xīn Shí Wàn Ge Wèi Shénme","“Mười vạn câu hỏi vì sao (mới)”"]],"words":[{"hz":"降落","py":"jiàngluò","star":true,"pos":"动词 (v.) — hạ cánh, đáp xuống (máy bay, dù…); trái nghĩa: 起飞 (cất cánh).","cau":["飞机 + 降落 + 在 + nơi chốn — máy bay hạ cánh ở…","飞机 + 将于 + thời gian + 降落 — máy bay sẽ hạ cánh vào…","起飞和降落 — cất cánh và hạ cánh","安全降落 / 顺利降落 — hạ cánh an toàn / thuận lợi"],"cum":["飞机降落 (máy bay hạ cánh)","准备降落 (chuẩn bị hạ cánh)","安全降落 (hạ cánh an toàn)","降落在机场 (hạ cánh xuống sân bay)","起飞和降落 (cất và hạ cánh)"],"vd":["由于天气原因，我们乘坐的航班推迟了一个小时才在上海浦东机场降落，否则我早就到家了。","飞机马上就要降落了，请各位乘客系好安全带，千万不要在这个时候打开手机。","女儿问我飞机是怎么起飞和降落的，既然我回答不了，就只好陪她一起上网查找答案。"],"luuy":["降落 dùng cho máy bay, dù, vật rơi từ trên cao xuống đất; giá cả/nhiệt độ giảm dùng 降低 (价格降低、气温降低), không dùng 降落.","Trái nghĩa: 起飞 (cất cánh). Cụm cố định trong bài khóa: 飞机是怎么起飞和降落的.","Văn thông báo trên máy bay hay dùng 将于……降落在…… (slide: 我们的飞机将于20分钟后降落在北京首都国际机场)."],"dich":[["Kính thưa quý khách, máy bay của chúng ta sẽ hạ cánh xuống sân bay Bắc Kinh sau 20 phút nữa, xin vui lòng thắt dây an toàn.","各位乘客，我们的飞机将于二十分钟后降落在北京机场，请大家系好安全带。"],["Vì thời tiết xấu, máy bay không thể hạ cánh đúng giờ, chúng tôi đành phải đợi ở sân bay thêm hai tiếng.","由于天气不好，飞机没能按时降落，我们只好在机场多等了两个小时。"]]},{"hz":"火","py":"huǒ","pos":"形容词 (adj.) — “hot”, đắt khách, nổi tiếng, rất thịnh (khẩu ngữ); danh từ: lửa.","cau":["S + 卖得 + 很/非常 + 火 — bán rất chạy","S + 特别火 / 越来越火 — rất hot / ngày càng hot","S + 火 + 起来了 — trở nên nổi, hot lên","生意 + 很火 — làm ăn rất phát đạt"],"cum":["卖得很火 (bán rất chạy)","生意很火 (làm ăn phát đạt)","非常火的电视剧 (phim truyền hình rất hot)","一下子火了 (bỗng nổi tiếng)","火起来 (hot lên)"],"vd":["这家饭馆开业还不到一个月，生意就火得不得了，即使是工作日，门口也排着长长的队。","随着网络的发展，这首歌在网上一下子火了起来，连我爷爷奶奶都会唱。","《新十万个为什么》现在卖得非常火，既然孩子们都喜欢读，你也给女儿买一本吧。"],"luuy":["Nghĩa “hot, đắt khách” là cách nói khẩu ngữ; văn viết có thể dùng 受欢迎、流行.","Thường làm bổ ngữ: 卖得很火; hoặc vị ngữ: 生意很火. Kết hợp 火起来 (bắt đầu hot).","Bài khóa 1: 有一本书叫《新十万个为什么》，现在卖得非常火."],"dich":[["Gần đây cuốn tiểu thuyết này bán rất chạy, nghe nói tác giả mới hai mươi mấy tuổi.","最近这本小说卖得非常火，听说作者才二十多岁。"],["Từ khi nhà hàng đó bắt đầu giao đồ ăn qua mạng, việc làm ăn ngày càng phát đạt.","自从那家饭馆开始在网上送外卖，生意就越来越火了。"]]},{"hz":"作者","py":"zuòzhě","pos":"名词 (n.) — tác giả (người viết một tác phẩm cụ thể).","cau":["这本书的 + 作者 + 是 + ai — tác giả của cuốn sách là…","作者 + 在书中 + V — tác giả trong sách…","原作者 — tác giả gốc","作者 + 的 + 名字 / 想法 — tên / suy nghĩ của tác giả"],"cum":["这本书的作者 (tác giả cuốn sách này)","文章的作者 (tác giả bài văn)","作者的名字 (tên tác giả)","年轻的作者 (tác giả trẻ)","作者介绍 (giới thiệu tác giả)"],"vd":["让人吃惊的是，这本小说的作者竟然是个十几岁的中学生，他写这本书时才上高中。","读完这篇文章以后，我们应该想一想作者到底想告诉读者什么道理。","这本书的作者在书中以自己的经历为例，说明了怎样跟孩子交流。"],"luuy":["作者 = tác giả của một tác phẩm cụ thể (这本书的作者); 作家 = nhà văn (nghề nghiệp): 他是一位有名的作家.","Không nói 他是作者 khi muốn nói nghề nhà văn → 他是作家.","Bài khóa 1: 作者是谁啊？——作者的名字我没记住."],"dich":[["Tôi rất thích cuốn sách này nhưng không nhớ tên tác giả, bạn có thể giúp tôi tra trên mạng không?","我很喜欢这本书，可是没记住作者的名字，你能帮我在网上查一下吗？"],["Tác giả bài văn này dùng câu chuyện của chính mình để nói cho chúng ta biết sự kiên trì quan trọng đến mức nào.","这篇文章的作者用自己的故事告诉我们坚持有多么重要。"]]},{"hz":"交通","py":"jiāotōng","pos":"名词 (n.) — giao thông; (rộng hơn) đi lại, liên lạc.","cau":["交通 + 很方便 / 不方便 — giao thông thuận tiện / bất tiện","交通 + 堵 / 拥挤 — giao thông tắc / đông đúc","遵守 + 交通规则 — tuân thủ luật giao thông","交通 + 工具 / 事故 — phương tiện / tai nạn giao thông"],"cum":["交通方便 (đi lại thuận tiện)","交通工具 (phương tiện giao thông)","交通规则 (luật giao thông)","交通事故 (tai nạn giao thông)","公共交通 (giao thông công cộng)"],"vd":["这个小区附近有地铁站，交通非常方便，所以房租比别的地方贵一些。","为了减少空气污染，政府鼓励大家尽量坐公共交通工具，少开车。","无论多着急，都应该遵守交通规则，否则不但危险，而且可能会被警察批评。"],"luuy":["交通 là danh từ, không làm động từ: sai 我交通去学校 → đúng 我坐公共交通去学校.","交通工具 = phương tiện giao thông (飞机、火车、地铁…).","Bài khóa 1: 包括地球、动物、植物、交通、科学技术、社会和文化等很多方面."],"dich":[["Thành phố này giao thông rất thuận tiện, đi đâu cũng có thể ngồi tàu điện ngầm.","这个城市的交通非常方便，去哪儿都可以坐地铁。"],["Để bảo vệ môi trường, ngày càng nhiều người chọn phương tiện giao thông công cộng thay vì lái xe.","为了保护环境，越来越多的人选择坐公共交通工具，而不是自己开车。"]]},{"hz":"技术","py":"jìshù","pos":"名词 (n.) — kỹ thuật, công nghệ; tay nghề.","cau":["科学 + 技术 (科技) — khoa học kỹ thuật","S + 的 + 技术 + 很好 / 不错 — tay nghề của… rất tốt","掌握 / 学习 + 技术 — nắm vững / học kỹ thuật","技术 + 的 + 发展 — sự phát triển của công nghệ"],"cum":["科学技术 (khoa học kỹ thuật)","互联网技术 (công nghệ Internet)","技术很好 (tay nghề giỏi)","新技术 (công nghệ mới)","技术问题 (vấn đề kỹ thuật)"],"vd":["听说那家理发店的理发师技术还不错，既然你也该理发了，明天下班后我们一起去试试吧。","随着科学技术的发展，人们的生活方式发生了很大的变化。","要想找到一份好工作，不但要有学历，而且要掌握一门真正有用的技术。"],"luuy":["技术 = kỹ thuật, tay nghề (理发师的技术); 科技 = 科学技术 (khoa học công nghệ).","Nói “tay nghề” của một người cũng dùng 技术: 他开车的技术很好 (anh ấy lái xe rất giỏi).","Slide luyện tập: 听说那儿的理发师技术还不错. Bài khóa 2: 电脑和互联网技术的发展…"],"dich":[["Tay nghề của bác sĩ này rất giỏi, nhiều người từ nơi khác đến tìm ông ấy khám bệnh.","这位大夫的技术非常好，很多人从外地来找他看病。"],["Sự phát triển của công nghệ Internet khiến chúng ta có thể biết tin tức ở bất cứ đâu ngay lập tức.","互联网技术的发展让我们马上就能知道任何地方的新闻。"]]},{"hz":"是否","py":"shìfǒu","pos":"副词 (adv.) — có… hay không, liệu có (văn viết, = 是不是).","cau":["S + 是否 + V/Adj — có… hay không","不知道 / 不清楚 + S + 是否 + V — không biết… có… không","是否 + 能 / 会 / 还 + V","(问题/婚姻) + 是否 + Adj + 跟……有关系"],"cum":["是否同意 (có đồng ý không)","是否能读懂 (có đọc hiểu được không)","是否还有票 (còn vé không)","是否正确 (có đúng không)","是否喜欢 (có thích không)"],"vd":["当我们听到批评时，应该冷静地想想别人提出的意见是否正确，而不是马上生气。","你明天是否能按时参加会议，请在今天下班以前告诉我，否则我们不好安排。","一个人能否成功，往往跟他对自己的要求是否严格有很大的关系。"],"luuy":["是否 = 是不是, nhưng mang tính văn viết; sau 是否 không dùng 吗: sai 你是否同意吗？","是否 đứng trước động từ/tính từ: 是否喜欢; không đứng đầu câu trước chủ ngữ: sai 是否他来 → 他是否来.","Hay dùng trong câu hỏi gián tiếp: 不知道 / 查一下 + …是否…. Bài khóa 1: 我不知道她是否能读懂."],"dich":[["Tôi không biết món quà này anh ấy có thích hay không, hay là chúng ta hỏi bạn của anh ấy trước nhé.","我不知道他是否喜欢这个礼物，要不我们先问问他的朋友吧。"],["Làm phiền anh kiểm tra giúp tôi chuyến bay sáng mai còn vé hay không.","麻烦你帮我查一下明天上午的航班是否还有票。"]]}],"grammar":{"title":"Ngữ pháp: 是否 — có… hay không (= 是不是)","nghia":"是否 là phó từ, nghĩa là “是不是” (có… hay không), dùng nhiều trong văn viết, thông báo, câu nghi vấn gián tiếp. Đặt sau chủ ngữ, trước động từ / tính từ.","cau":["S + 是否 + V/Adj — có… hay không","不知道 / 想知道 + S + 是否 + V","查一下 / 问一问 + 是否 + V","S + 是否 + Adj + 跟 / 对 + …… + 有关系 / 有影响"],"cach":["Đứng sau chủ ngữ, trước vị ngữ: 她是否能读懂; không đứng trước chủ ngữ.","Câu có 是否 đã mang ý hỏi nên không thêm 吗 / 呢 kiểu câu hỏi trực tiếp.","Rất hay dùng làm tân ngữ cho 不知道、想知道、查一下、要看、决定于: 主要看自己是否喜欢这份工作.","Có thể làm chủ ngữ vế đầu: 婚姻是否幸福跟这个没有关系 (Hạnh phúc hay không chẳng liên quan đến điều này)."],"vd":["不过她这么小，这本书我不知道她是否能读懂。","有人认为有“夫妻相”的夫妻家庭生活幸福，实际上，婚姻是否幸福跟这个没有关系。","现在，如果要问人们选择职业时主要考虑的是什么，不少人会以收入多少作为标准。当然，也有人主要看自己是否喜欢这份工作。","一个人对自己要求是否严格，对于他离成功的远近有着重要的影响。","当我们听到批评时，应该冷静地想想他们提出的意见和建议是否是对的。","麻烦你帮我改签到后天的同一航班。——您稍等，我查一下是否还有票。","这次活动你是否参加，请明天告诉我。"],"loi":["Thêm 吗: sai 你是否同意吗？ → đúng 你是否同意？ / 你同意吗？","Đặt trước chủ ngữ: sai 是否他明天来 → đúng 他明天是否来.","Dùng trong khẩu ngữ quá trang trọng: nói chuyện thân mật nên dùng 是不是 / V不V."],"dich":[["Một người có hạnh phúc hay không không phụ thuộc vào việc anh ta có nhiều tiền hay không.","一个人是否幸福，跟他是否有钱没有关系。"],["Trước khi quyết định, bạn nên nghĩ kỹ xem công việc này có hợp với mình hay không.","做决定以前，你应该好好儿想想这份工作是否适合自己。"]],"table":{"title":"是否 và 是不是","head":["","是否","是不是"],"rows":[["Phong cách","văn viết, trang trọng","khẩu ngữ"],["Vị trí","sau chủ ngữ, trước vị ngữ","sau chủ ngữ; có thể đứng cuối câu: 你累了，是不是？"],["吗","không dùng","không dùng 吗 (đã có dạng chính phản)"],["Ví dụ","我查一下是否还有票。","你是不是不舒服？"]]},"practice":{"title":"Luyện tập theo slide — ghép câu (đáp án)","head":["Vế đầu","Vế sau"],"rows":[["一个人对自己要求是否严格，","A: 对于他离成功的远近有着重要的影响。"],["当我们听到批评时，","C: 应该冷静地想想他们提出的意见和建议是否是对的。"],["麻烦你帮我改签到后天的同一航班。","B: 您稍等，我查一下是否还有票。"]]}},"text":{"title":"Bài khóa 1: 王静给孙月推荐一本书","sub":"Bài khóa 1 · Vương Tĩnh giới thiệu cho Tôn Nguyệt một cuốn sách","q":[["王静给孙月推荐了一本什么书？","Vương Tĩnh giới thiệu cho Tôn Nguyệt cuốn sách gì?"],["为什么给她推荐这本书？","Vì sao giới thiệu cuốn sách này cho chị ấy?"],["这本书都有哪些内容？孙月担心什么？","Cuốn sách có những nội dung gì? Tôn Nguyệt lo lắng điều gì?"],["王静觉得这本书怎么样？","Vương Tĩnh thấy cuốn sách thế nào?"]],"lines":[["孙月","上次女儿问我飞机是怎么起飞和降落的，真不知道该怎么回答她，她现在总是有各种各样的“为什么”。","Shàng cì nǚ’ér wèn wǒ fēijī shì zěnme qǐfēi hé jiàngluò de, zhēn bù zhīdào gāi zěnme huídá tā, tā xiànzài zǒngshì yǒu gè zhǒng gè yàng de “wèi shénme”.","Lần trước con gái hỏi mình máy bay cất cánh và hạ cánh thế nào, mình thật không biết trả lời con ra sao, bây giờ con bé lúc nào cũng có đủ loại câu hỏi “tại sao”."],["王静","孩子眼中的世界是美丽和奇特的。有一本书叫《新十万个为什么》，现在卖得非常火。书里的内容都是儿童想知道的科学知识，相信你女儿一定喜欢读。","Háizi yǎn zhōng de shìjiè shì měilì hé qítè de. Yǒu yì běn shū jiào 《Xīn Shí Wàn Ge Wèi Shénme》, xiànzài mài de fēicháng huǒ. Shū li de nèiróng dōu shì értóng xiǎng zhīdào de kēxué zhīshi, xiāngxìn nǐ nǚ’ér yídìng xǐhuan dú.","Thế giới trong mắt trẻ con thật đẹp và kỳ lạ. Có một cuốn sách tên là “Mười vạn câu hỏi vì sao (mới)”, bây giờ bán rất chạy. Nội dung trong sách đều là kiến thức khoa học trẻ em muốn biết, mình tin con gái cậu nhất định sẽ thích đọc."],["孙月","难道它和我们小时候看的《十万个为什么》不一样吗？作者是谁啊？","Nándào tā hé wǒmen xiǎoshíhou kàn de 《Shí Wàn Ge Wèi Shénme》 bù yíyàng ma? Zuòzhě shì shéi a?","Chẳng lẽ nó khác với cuốn “Mười vạn câu hỏi vì sao” hồi nhỏ chúng mình đọc sao? Tác giả là ai vậy?"],["王静","作者的名字我没记住。《新十万个为什么》的内容更新，介绍了各种科学知识，包括地球、动物、植物、交通、科学技术、社会和文化等很多方面。","Zuòzhě de míngzi wǒ méi jìzhù. 《Xīn Shí Wàn Ge Wèi Shénme》 de nèiróng gèng xīn, jièshàole gè zhǒng kēxué zhīshi, bāokuò dìqiú, dòngwù, zhíwù, jiāotōng, kēxué jìshù, shèhuì hé wénhuà děng hěn duō fāngmiàn.","Tên tác giả thì mình không nhớ. Nội dung cuốn mới mới hơn, giới thiệu đủ loại kiến thức khoa học, gồm nhiều mặt như Trái Đất, động vật, thực vật, giao thông, khoa học kỹ thuật, xã hội và văn hoá."],["孙月","太好了！不过她这么小，我不知道她是否能读懂。","Tài hǎo le! Búguò tā zhème xiǎo, wǒ bù zhīdào tā shìfǒu néng dúdǒng.","Tốt quá! Nhưng con bé còn nhỏ thế, mình không biết nó có đọc hiểu được không."],["王静","放心吧，这本书的语言简单易懂，一定能增长孩子的科学知识。","Fàngxīn ba, zhè běn shū de yǔyán jiǎndān yì dǒng, yídìng néng zēngzhǎng háizi de kēxué zhīshi.","Yên tâm đi, ngôn ngữ của cuốn sách này đơn giản dễ hiểu, chắc chắn sẽ giúp con tăng thêm kiến thức khoa học."]]}},"p2":{"title":"Phần 2 · 课文 2 · Thầy Lý và thầy Cao nói về sự phát triển của máy tính và Internet","names":[["李老师","Lǐ lǎoshī","thầy/cô Lý"],["高老师","Gāo lǎoshī","thầy/cô Cao"]],"words":[{"hz":"秒","py":"miǎo","star":true,"pos":"量词 (m.) — giây (1/60 phút).","cau":["Số + 秒 (钟) — … giây","几秒钟 + 就 + V + 了 — chỉ vài giây là…","分 + 秒 — phút và giây","每一分每一秒 — từng phút từng giây"],"cum":["几秒钟 (vài giây)","三十秒 (30 giây)","一分二十秒 (1 phút 20 giây)","最后十秒 (10 giây cuối)","每一秒 (mỗi giây)"],"vd":["现在只要在手机上点一下，几秒钟就能把钱付好，比以前排队付款方便多了。","比赛只剩下最后十秒了，即使他跑得再快，也来不及追上前面的人了。","考试时间非常紧张，每一分每一秒都很重要，千万别在一道题上浪费太多时间。"],"luuy":["秒 là lượng từ chỉ thời gian, đứng sau số từ: 十秒; nói khoảng thời gian thường thêm 钟: 几秒钟.","Thứ tự: 小时 > 分(钟) > 秒(钟). “Phút” là 分钟, không viết 分秒 lẫn lộn.","Bài khóa 2: 几秒钟就把问题解决了."],"dich":[["Gặp từ không biết, chỉ cần tra trên điện thoại, vài giây là biết nghĩa ngay.","遇到不认识的词语，只要在手机上查一下，几秒钟就知道意思了。"],["Anh ấy chạy 100 mét chỉ mất 12 giây, nhanh hơn tất cả các bạn trong lớp.","他跑一百米只用了十二秒，比班里所有的同学都快。"]]},{"hz":"方式","py":"fāngshì","note":"(từ ngoài đại cương)","pos":"名词 (n.) — phương thức, cách thức (ngoài đại cương HSK 4).","cau":["学习 / 生活 / 工作 + 方式 — cách học / lối sống / cách làm việc","以 + …… + 的方式 + V — làm… theo cách…","改变 + 方式 — thay đổi cách thức","方式 + 发生了变化 — cách thức đã thay đổi"],"cum":["学习方式 (cách học)","生活方式 (lối sống)","联系方式 (cách liên lạc)","付款方式 (phương thức thanh toán)","交流方式 (cách giao tiếp)"],"vd":["随着互联网技术的发展，人们的学习方式和生活方式都发生了很大的变化。","骑自行车不但是一种很好的锻炼方式，而且还能减少空气污染，保护环境。","既然这种方法没有效果，我们就应该换一种方式跟孩子交流，否则问题会越来越严重。"],"luuy":["方式 nhấn mạnh hình thức, kiểu cách (lối sống, cách liên lạc); 方法 nhấn mạnh biện pháp cụ thể để giải quyết vấn đề (学习方法、解决问题的方法).","Cụm cố định: 生活方式 (lối sống), 联系方式 (thông tin liên lạc), 付款方式.","Bài khóa 2: 学习方式发生了很多变化…连生活方式也发生了很大改变."],"dich":[["Bạn có thể để lại cách liên lạc không? Khi có tin tức tôi sẽ báo cho bạn ngay.","你能留下你的联系方式吗？有消息的话我马上通知你。"],["Lối sống lành mạnh rất quan trọng, ngoài ăn uống ra còn phải chú ý tập thể dục.","健康的生活方式非常重要，除了吃饭以外，还要注意锻炼身体。"]]},{"hz":"受不了","py":"shòu bu liǎo","star":true,"pos":"动词短语 (cụm động từ) — không chịu nổi, không chịu được; dạng khẳng định: 受得了.","cau":["S + 受不了 + N / ai — không chịu nổi…","S + 受不了 + V (天天加班…) — không chịu nổi việc…","真 / 实在 + 受不了 + 了 — thật không chịu nổi","A + 让 + B + 受不了 — A khiến B không chịu nổi"],"cum":["实在受不了 (thật không chịu nổi)","受不了你了 (chịu hết nổi cậu rồi)","受不了天天加班 (không chịu nổi ngày nào cũng tăng ca)","热得受不了 (nóng chịu không nổi)","眼睛受不了 (mắt không chịu nổi)"],"vd":["这儿的收入虽然挺高，可是我实在受不了天天加班，所以打算换一份工作。","真受不了这样的老师！一个简单的动作竟然让我们练了二三十遍。","房间里热得让人受不了，我们把窗户打开，凉快凉快吧。"],"luuy":["受不了 = 不能忍受; khẳng định: 受得了 (chịu được); hỏi: 你受得了吗？ Không nói 不受了.","Có thể đứng sau 得 làm bổ ngữ mức độ: 热得受不了、累得受不了.","So với 忍不住 (không nhịn được làm gì): 我忍不住笑了 ≠ 我受不了 (không chịu đựng nổi)."],"dich":[["Phòng bên cạnh ngày nào cũng ồn ào đến nửa đêm, tôi thật sự không chịu nổi nữa.","隔壁房间每天都吵到半夜，我实在受不了了。"],["Ngày nào cũng nhìn máy tính tám chín tiếng, mắt chịu không nổi, bạn nên nghỉ ngơi một chút.","每天对着电脑看八九个小时，眼睛会受不了的，你应该休息一下。"]]},{"hz":"日记","py":"rìjì","pos":"名词 (n.) — nhật ký.","cau":["写 + 日记 — viết nhật ký","在网上 / 本子上 + 写日记","把 + …… + 写进日记里 — ghi … vào nhật ký","看 / 读 + 别人的日记 — đọc nhật ký người khác"],"cum":["写日记 (viết nhật ký)","网上日记 (nhật ký trên mạng)","日记本 (sổ nhật ký)","每天写日记 (ngày nào cũng viết nhật ký)","偷看日记 (đọc trộm nhật ký)"],"vd":["我从小就有写日记的习惯，即使工作再忙，每天晚上也要写几句。","现在越来越多的学生喜欢在网上写日记，让朋友及时了解自己的生活。","妈妈说，看别人的日记以前一定要得到允许，否则是一种不礼貌的行为。"],"luuy":["Lượng từ: 一篇日记 (một bài nhật ký), 一本日记 (một quyển nhật ký).","Động từ đi kèm là 写日记, không nói 做日记.","Bài khóa 2: 越来越多的学生喜欢在网上写日记."],"dich":[["Hồi học tiểu học thầy giáo yêu cầu chúng tôi mỗi ngày viết một bài nhật ký bằng tiếng Trung.","上小学的时候，老师要求我们每天用汉语写一篇日记。"],["Đọc lại nhật ký mấy năm trước, tôi phát hiện cách nghĩ của mình đã thay đổi rất nhiều.","重新读了几年前的日记，我发现自己的想法已经改变了很多。"]]},{"hz":"安全","py":"ānquán","pos":"形容词 (adj.) — an toàn; danh từ: sự an toàn.","cau":["S + 很 / 不 + 安全 — (không) an toàn","注意 + 安全 — chú ý an toàn","(做某事) + 不太安全 — làm … không an toàn lắm","安全 + 带 / 问题 — dây an toàn / vấn đề an toàn"],"cum":["注意安全 (chú ý an toàn)","交通安全 (an toàn giao thông)","安全带 (dây an toàn)","不安全 (không an toàn)","保证安全 (bảo đảm an toàn)"],"vd":["有些人直接拿自己的生日做银行卡的密码，其实这样做很不安全。","如果别人都能看到我的日记的话，多不安全啊！","晚上一个人走在那条路上不太安全，你到家以后千万记得给我发个短信。"],"luuy":["Trái nghĩa: 危险 (nguy hiểm — Phần 3).","安全 làm tân ngữ: 注意安全、保证安全; làm định ngữ: 安全带.","Bài khóa 2: 多不安全啊！(多 + adj + 啊: biết bao!)"],"dich":[["Dùng ngày sinh làm mật khẩu không an toàn lắm, tốt nhất nên đổi một cái khác.","用生日做密码不太安全，最好换一个。"],["Bố mẹ lúc nào cũng dặn tôi đi đường phải chú ý an toàn, đừng vừa đi vừa xem điện thoại.","父母总是提醒我走路时要注意安全，别一边走路一边看手机。"]]},{"hz":"密码","py":"mìmǎ","pos":"名词 (n.) — mật khẩu, mật mã.","cau":["给 + N + 加 + 密码 — đặt mật khẩu cho…","输入 / 修改 / 忘记 + 密码 — nhập / đổi / quên mật khẩu","银行卡 / 手机 + 的 + 密码","拿 + …… + 做密码 — lấy … làm mật khẩu"],"cum":["加密码 (đặt mật khẩu)","输入密码 (nhập mật khẩu)","改密码 (đổi mật khẩu)","忘了密码 (quên mật khẩu)","银行卡密码 (mật khẩu thẻ ngân hàng)"],"vd":["放心吧，可以给网上的日记加密码，那样只有得到了允许，别人才能看到。","我把银行卡的密码忘了，只好带着护照去银行重新办理。","为了安全，你最好不要用生日做密码，而且要经常改一改。"],"luuy":["Động từ hay đi kèm: 加 / 设 (đặt), 输入 (nhập), 改 (đổi), 忘 (quên).","Lượng từ thường dùng 个: 一个密码.","Bài khóa 2: 可以给网上的日记加密码."],"dich":[["Tôi quên mật khẩu điện thoại rồi, bạn biết làm thế nào để mở khóa không?","我忘了手机的密码，你知道怎么打开吗？"],["Để bảo vệ thông tin cá nhân, mỗi tháng tôi đều đổi mật khẩu một lần.","为了保护个人信息，我每个月都改一次密码。"]]},{"hz":"允许","py":"yǔnxǔ","star":true,"pos":"动词 (v.) — cho phép; danh từ: sự cho phép.","cau":["允许 + ai + V — cho phép ai làm gì","不允许 + V — không cho phép…","得到 + (ai 的) + 允许 — được sự cho phép (của ai)","只有得到了允许，……才…… — chỉ khi được phép mới…"],"cum":["不允许抽烟 (không được hút thuốc)","得到允许 (được cho phép)","父母允许 (bố mẹ cho phép)","允许学生 V (cho phép học sinh…)","经过允许 (qua sự cho phép)"],"vd":["这个博物馆不允许游客照相，否则会被工作人员批评。","只有得到了父母的允许，孩子们才能在周末玩儿一个小时的游戏。","考试时不允许看手机，即使只是看时间也不行。"],"luuy":["允许 trang trọng hơn 让 / 可以; dùng cho quy định: 这里不允许停车.","允许 vs 同意: 允许 = cho phép (người có quyền cho người khác làm); 同意 = đồng ý (với ý kiến, đề nghị).","Bài khóa 2: 只有得到了允许，别人才能看到."],"dich":[["Trong thư viện không cho phép nói chuyện to, cũng không được ăn đồ ăn.","图书馆里不允许大声说话，也不允许吃东西。"],["Chỉ khi được giáo viên cho phép, học sinh mới có thể dùng từ điển trong giờ thi.","只有得到了老师的允许，学生才能在考试时用词典。"]]}],"grammar":{"title":"Ngữ pháp: 受不了 — không chịu nổi","nghia":"受不了 biểu thị “不能忍受” — không thể chịu đựng được (một người, một việc, một trạng thái). Đây là dạng bổ ngữ khả năng V + 不了; khẳng định là 受得了.","cau":["S + 受不了 + ai / N","S + 受不了 + V-cụm (天天加班 / 这么吵)","S + (真 / 实在) + 受不了 + 了","Adj / V + 得 + 受不了 (热得受不了)"],"cach":["Có thể mang tân ngữ là người (受不了你了), sự vật (受不了这样的天气) hoặc hành động (受不了天天加班).","Có thể đứng một mình làm vị ngữ: 眼睛实在受不了.","Làm bổ ngữ mức độ sau 得: 累得受不了 (mệt không chịu nổi).","Hỏi: 你受得了吗？ / 受得了受不了？"],"vd":["A: 我们再去对面的商店看看吧。 B: 我真的受不了你了，你到底还要逛多久？","A: 真受不了这样的老师！一个简单的动作让我们练了二三十遍。 B: 他对你们严格些好，这样可以让你们打好基础。","不过天天对着电脑看，眼睛实在受不了。","你怎么又想换工作了？这儿的收入不是挺高的吗？——可是我受不了天天加班。","开一下窗吧，受不了了，太热了。——是你穿得太多了，把外面那件衣服脱了吧。","真受不了了，你桌子上太乱了，找时间好好儿整理一下。——好的，我现在就收拾，一定弄得整整齐齐的。"],"loi":["Sai: 我不受了 → đúng 我受不了了.","Sai: 我受不了他很吵 → nên nói 我受不了他这么吵 / 他太吵了，我受不了.","Nhầm 受不了 (không chịu nổi) với 忍不住 (không nhịn được làm gì): 我忍不住笑了."],"dich":[["Mùa hè ở đây vừa nóng vừa ẩm, tôi thật sự chịu không nổi.","这儿的夏天又热又湿，我实在受不了。"],["Tôi chịu hết nổi cậu rồi, ngày nào cũng đến muộn, lần sau tôi không đợi cậu nữa.","我真受不了你了，每天都迟到，下次我不等你了。"]],"table":{"title":"受不了 · 受得了 · 忍不住","head":["","Nghĩa","Ví dụ"],"rows":[["受不了","không chịu đựng nổi (người/việc/trạng thái)","我受不了天天加班。"],["受得了","chịu đựng được (thường trong câu hỏi)","这么热的天气，你受得了吗？"],["忍不住","không nhịn được (mà làm gì)","听了他的话，大家都忍不住笑了。"]]},"practice":{"title":"Luyện tập theo slide — ghép câu (đáp án)","head":["Câu","Đáp lại"],"rows":[["你怎么又想换工作了？这儿的收入不是挺高的吗？","A: 可是我受不了天天加班。"],["开一下窗吧，受不了了，太热了。","C: 是你穿得太多了，把外面那件衣服脱了吧。"],["真受不了了，你桌子上太乱了，找时间好好儿整理一下。","B: 好的，我现在就收拾，一定弄得整整齐齐的。"]]}},"text":{"title":"Bài khóa 2: 李老师和高老师在聊电脑和互联网技术的发展","sub":"Bài khóa 2 · Thầy Lý và thầy Cao nói về sự phát triển của máy tính và Internet","q":[["现在的大学生遇到不明白的问题怎么办？","Sinh viên bây giờ gặp vấn đề không hiểu thì làm thế nào?"],["调查结果是什么？","Kết quả điều tra là gì?"],["电脑和互联网技术的发展带来了哪些变化？","Sự phát triển của máy tính và Internet mang lại những thay đổi gì?"],["网上写日记有哪些好处？","Viết nhật ký trên mạng có những lợi ích gì?"]],"lines":[["李老师","现在的大学生一遇到不明白的问题，可以马上在网上查找答案，几秒钟就把问题解决了，这比我们上学的时候方便多了。","Xiànzài de dàxuéshēng yí yùdào bù míngbai de wèntí, kěyǐ mǎshàng zài wǎng shang cházhǎo dá’àn, jǐ miǎozhōng jiù bǎ wèntí jiějué le, zhè bǐ wǒmen shàngxué de shíhou fāngbiàn duō le.","Sinh viên bây giờ hễ gặp vấn đề không hiểu là có thể lập tức tìm đáp án trên mạng, vài giây là giải quyết xong, tiện hơn hồi chúng ta đi học nhiều."],["高老师","现在的人们，尤其是大学生开始普遍使用电脑，他们的生活已经离不开电脑。据调查，70%的人遇到问题时，首先想到的就是上网找答案。","Xiànzài de rénmen, yóuqí shì dàxuéshēng kāishǐ pǔbiàn shǐyòng diànnǎo, tāmen de shēnghuó yǐjīng lí bu kāi diànnǎo. Jù diàochá, bǎi fēn zhī qīshí de rén yùdào wèntí shí, shǒuxiān xiǎngdào de jiù shì shàngwǎng zhǎo dá’àn.","Mọi người bây giờ, nhất là sinh viên, đã bắt đầu dùng máy tính phổ biến, cuộc sống của họ đã không thể rời máy tính. Theo điều tra, 70% người khi gặp vấn đề, điều đầu tiên nghĩ đến là lên mạng tìm đáp án."],["李老师","电脑和互联网技术的发展使学生们的学习方式发生了很多变化，不过天天对着电脑看，眼睛实在受不了。","Diànnǎo hé hùliánwǎng jìshù de fāzhǎn shǐ xuéshengmen de xuéxí fāngshì fāshēngle hěn duō biànhuà, búguò tiāntiān duìzhe diànnǎo kàn, yǎnjing shízài shòu bu liǎo.","Sự phát triển của máy tính và công nghệ Internet làm cách học của học sinh thay đổi nhiều, nhưng ngày nào cũng nhìn máy tính thì mắt thật chịu không nổi."],["高老师","不仅是学习方式，而且连生活方式也发生了很大改变。现在越来越多的学生喜欢在网上写日记，他们说现在可以让朋友及时了解自己的生活。","Bùjǐn shì xuéxí fāngshì, érqiě lián shēnghuó fāngshì yě fāshēngle hěn dà gǎibiàn. Xiànzài yuè lái yuè duō de xuésheng xǐhuan zài wǎng shang xiě rìjì, tāmen shuō xiànzài kěyǐ ràng péngyou jíshí liǎojiě zìjǐ de shēnghuó.","Không chỉ cách học, mà ngay cả lối sống cũng thay đổi rất lớn. Bây giờ ngày càng nhiều học sinh thích viết nhật ký trên mạng, họ nói như vậy có thể để bạn bè kịp thời biết cuộc sống của mình."],["李老师","这个办法不错，既能方便大家的交流，还能节约用纸，保护环境。但是如果别人都能看到我的日记的话，多不安全啊！","Zhège bànfǎ búcuò, jì néng fāngbiàn dàjiā de jiāoliú, hái néng jiéyuē yòng zhǐ, bǎohù huánjìng. Dànshì rúguǒ biérén dōu néng kàndào wǒ de rìjì dehuà, duō bù ānquán a!","Cách này hay đấy, vừa tiện cho mọi người giao lưu, lại tiết kiệm giấy, bảo vệ môi trường. Nhưng nếu ai cũng đọc được nhật ký của tôi thì không an toàn biết bao!"],["高老师","放心吧，可以给网上的日记加密码，那样只有得到了允许，别人才能看到。","Fàngxīn ba, kěyǐ gěi wǎng shang de rìjì jiā mìmǎ, nàyàng zhǐyǒu dédàole yǔnxǔ, biérén cái néng kàndào.","Yên tâm đi, có thể đặt mật khẩu cho nhật ký trên mạng, như thế chỉ khi được cho phép người khác mới xem được."]]}},"p3":{"title":"Phần 3 · 课文 3 · Vương Tĩnh và Tôn Nguyệt nói chuyện về giấc mơ","names":[["王静","Wáng Jìng","Vương Tĩnh"],["孙月","Sūn Yuè","Tôn Nguyệt"]],"words":[{"hz":"座","py":"zuò","pos":"量词 (m.) — lượng từ cho vật to, cố định: núi, cầu, toà nhà, thành phố…","cau":["一 + 座 + 山 / 桥 / 楼 / 城市","这 / 那 + 座 + N","Số + 座 + N","一座座 + N — từng toà / từng ngọn…"],"cum":["一座山 (một ngọn núi)","一座桥 (một cây cầu)","一座大楼 (một toà nhà lớn)","这座城市 (thành phố này)","一座座高楼 (từng toà nhà cao)"],"vd":["北京有一座山，叫香山，每到秋天，满山都是红叶，风景特别漂亮。","随着城市的发展，这里建起了一座座高楼，跟十年前比起来完全不一样了。","我梦到自己正在一座桥上走，走着走着，突然开过来一辆车。"],"luuy":["座 dùng cho vật lớn, gắn cố định: 山、桥、楼、城市、塔; không dùng cho người (sai 一座人).","Phân biệt 座 (lượng từ) với 座位 (chỗ ngồi) và 座 trong 讲座.","Slide luyện tập: 北京有一座山，叫香山."],"dich":[["Giữa thành phố có một cây cầu rất cổ, nghe nói đã có hơn ba trăm năm lịch sử.","城市中间有一座很老的桥，听说已经有三百多年的历史了。"],["Hà Nội là một thành phố vừa hiện đại vừa có nhiều nét văn hoá truyền thống.","河内是一座既现代又有很多传统文化特点的城市。"]]},{"hz":"桥","py":"qiáo","pos":"名词 (n.) — cây cầu.","cau":["一座 + 桥","在 + 桥上 + V — … trên cầu","过 + 桥 — qua cầu","桥 + 下 / 边 — dưới / cạnh cầu"],"cum":["一座桥 (một cây cầu)","过桥 (qua cầu)","桥上 (trên cầu)","大桥 (cầu lớn)","长江大桥 (cầu Trường Giang)"],"vd":["过了这座桥再往前走五百米，你就能看到那家银行了，千万别走错。","傍晚的时候，很多人喜欢在桥上散步、照相，因为从那儿可以看到整个城市。","即使桥已经修好了，雨天开车过桥的时候也要特别小心。"],"luuy":["Lượng từ: 座.","过桥 = đi qua cầu; 桥上 / 桥下 = trên / dưới cầu.","Bài khóa 3: 梦到自己正在一座桥上走."],"dich":[["Đi qua cây cầu này là đến trường của chúng tôi rồi.","过了这座桥就到我们学校了。"],["Buổi tối đứng trên cầu ngắm phong cảnh hai bên sông, đẹp không tả được.","晚上站在桥上看河两边的风景，美得说不出来。"]]},{"hz":"危险","py":"wēixiǎn","star":true,"pos":"形容词 (adj.) — nguy hiểm; danh từ: sự nguy hiểm.","cau":["V + 很 / 非常 + 危险 — làm … rất nguy hiểm","(对 ai 来说) + 是 + 极其危险的","有 + 危险 / 没有危险 — có / không có nguy hiểm","危险 + 的 + N (危险的地方)"],"cum":["非常危险 (rất nguy hiểm)","有危险 (có nguy hiểm)","危险的地方 (nơi nguy hiểm)","脱离危险 (thoát khỏi nguy hiểm)","危险的动作 (động tác nguy hiểm)"],"vd":["无论对自己还是对其他人来说，喝完酒开车都是极其危险的。","刚才太危险了！那辆车突然加速，要不是你拉了我一下，我就被撞了。","孩子们对危险的认识还不够，所以父母千万不能让他们一个人在河边玩儿。"],"luuy":["Trái nghĩa: 安全 (Phần 2).","危险 vừa là tính từ (很危险) vừa là danh từ (有危险、脱离危险).","Bài khóa 3: 突然开过来一辆车，非常危险. Slide luyện tập: 喝完酒开车都是极其危险的."],"dich":[["Lái xe sau khi uống rượu cực kỳ nguy hiểm, dù chỉ uống một chút cũng không được.","喝完酒开车极其危险，即使只喝了一点儿也不行。"],["Bác sĩ nói bệnh nhân đã thoát khỏi nguy hiểm, cả nhà cuối cùng cũng yên tâm.","大夫说病人已经没有危险了，全家人终于放心了。"]]},{"hz":"接着","py":"jiēzhe","pos":"副词 (adv.) — tiếp đó, liền sau đó; tiếp tục (làm việc đang dở). Còn là động từ: đón lấy (接着球).","cau":["V1 + (了)，接着 + (又) + V2 — làm A, ngay sau đó làm B","S + 接着 + V — (người đó) tiếp tục làm","你 + 接着 + 说 / 看 / 学 — bạn nói / xem / học tiếp","……，接着 + S + 说 — … rồi ai đó nói tiếp"],"cum":["接着说 (nói tiếp)","接着看 (xem tiếp)","接着学 (học tiếp)","接着又 + V (rồi lại…)","明年接着学 (sang năm học tiếp)"],"vd":["他毕业后在老家工作了一年，接着又考上了北京大学，读研究生。","这本书的内容非常有趣，你看完以后先不要还，我接着看。","今天的课就到这儿，既然大家都累了，下节课我们再接着讲这个问题。"],"luuy":["接着 = ngay sau đó, liền mạch về thời gian; còn có nghĩa “tiếp tục cùng việc đó” (接着学) — nghĩa này 然后 không có.","然后 thường đi với 先: 先……然后……; 接着 hay đi với 又.","Bài khóa 3: 接着又梦见我跳到车上."],"dich":[["Cô ấy đã học tiếng Trung một năm rồi, năm sau vẫn muốn học tiếp.","她已经学了一年汉语了，明年还要接着学。"],["Tôi nói xong rồi, giờ đến lượt bạn, bạn nói tiếp đi.","我说完了，该你了，你接着说吧。"]]},{"hz":"警察","py":"jǐngchá","pos":"名词 (n.) — cảnh sát.","cau":["一位 / 一个 + 警察","给 / 找 + 警察 — gọi / tìm cảnh sát","被 + 警察 + 抓住 — bị cảnh sát bắt","交通警察 (交警) — cảnh sát giao thông"],"cum":["交通警察 (cảnh sát giao thông)","找警察 (tìm cảnh sát)","报警 (báo cảnh sát)","警察局 (đồn cảnh sát)","女警察 (nữ cảnh sát)"],"vd":["我昨天晚上梦见自己跳到车上，跟警察一起抓住了一个坏人。","如果在路上遇到危险，应该马上给警察打电话，千万不要害怕。","那个司机没有遵守交通规则，结果被交通警察批评了一顿。"],"luuy":["Lượng từ: 位 (tôn trọng) / 个.","报警 = báo cảnh sát (Trung Quốc gọi số 110).","Bài khóa 3: 跟警察一起抓住了一个坏人."],"dich":[["Lúc lạc đường ở nước ngoài, một cảnh sát đã nhiệt tình dẫn tôi về khách sạn.","在国外迷路的时候，一位警察热情地把我送回了宾馆。"],["Cảnh sát nói nếu ví bị mất thì phải báo cho họ ngay.","警察说钱包丢了的话，要马上告诉他们。"]]},{"hz":"抓","py":"zhuā","note":"(từ ngoài đại cương)","pos":"动词 (v.) — nắm, chộp, bắt (ngoài đại cương HSK 4).","cau":["抓 + 住 + N — bắt được, nắm chặt","把 + ai + 抓住 / 抓起来 — bắt ai lại","抓 + 机会 — nắm bắt cơ hội","被 + 抓住 / 抓到 — bị bắt"],"cum":["抓住坏人 (bắt được kẻ xấu)","抓小偷 (bắt trộm)","抓住机会 (nắm lấy cơ hội)","抓紧时间 (tranh thủ thời gian)","抓鱼 (bắt cá)"],"vd":["警察只用了两天就把那个小偷抓住了，大家都表扬他们工作认真。","机会往往只有一次，既然遇到了，就一定要抓住，否则你会后悔的。","离考试只剩一个星期了，你得抓紧时间复习，别再玩儿游戏了。"],"luuy":["抓住 = bắt được (kết quả); 抓 = hành động bắt/chộp.","Nghĩa bóng: 抓住机会 (nắm bắt cơ hội), 抓紧时间 (tranh thủ thời gian).","Bài khóa 3: 跟警察一起抓住了一个坏人."],"dich":[["Cơ hội này rất khó có được, bạn nhất định phải nắm lấy.","这个机会很难得，你一定要抓住。"],["Tên trộm đó vừa ra khỏi cửa hàng đã bị cảnh sát bắt được.","那个小偷刚走出商店就被警察抓住了。"]]},{"hz":"咸","py":"xián","star":true,"pos":"形容词 (adj.) — mặn.","cau":["(菜 / 汤) + 太 / 有点儿 + 咸 — (món ăn) quá / hơi mặn","V + 得 + 太咸 (吃得太咸) — ăn quá mặn","咸 + 的 + 东西 — đồ mặn","少放点儿盐，别太咸 — cho ít muối, đừng mặn quá"],"cum":["太咸了 (mặn quá)","有点儿咸 (hơi mặn)","吃得太咸 (ăn quá mặn)","咸菜 (dưa muối)","又咸又辣 (vừa mặn vừa cay)"],"vd":["记得有一次，我晚饭吃得太咸，那天晚上就梦见自己到处找商店买矿泉水。","饺子很香，不过鸡蛋汤稍微有点儿咸，下次少放点儿盐吧。","医生说老人不能吃得太咸，否则对身体不好。"],"luuy":["Bốn vị: 酸 (chua) 甜 (ngọt) 苦 (đắng) 辣 (cay) + 咸 (mặn).","有点儿 + 咸 (không hài lòng, hơi mặn); không nói 一点儿咸 trước tính từ.","Bài khóa 3: 我晚饭吃得太咸. Slide: 鸡蛋汤稍微有点儿咸."],"dich":[["Món này mặn quá, lần sau bạn cho ít muối thôi nhé.","这个菜太咸了，下次你少放点儿盐吧。"],["Bác sĩ khuyên ông ăn nhạt một chút, nếu không bệnh sẽ ngày càng nặng.","大夫建议爷爷吃得淡一点儿，别太咸，否则病会越来越严重。"]]},{"hz":"矿泉水","py":"kuàngquánshuǐ","pos":"名词 (n.) — nước khoáng.","cau":["一瓶 + 矿泉水 — một chai nước khoáng","买 / 喝 + 矿泉水","带 + 几瓶矿泉水","一箱 + 矿泉水 — một thùng nước khoáng"],"cum":["一瓶矿泉水 (một chai nước khoáng)","喝矿泉水 (uống nước khoáng)","一箱矿泉水 (một thùng nước khoáng)","买矿泉水 (mua nước khoáng)","冰矿泉水 (nước khoáng lạnh)"],"vd":["去爬山的时候，一定要多带几瓶矿泉水，否则走到一半就没有水喝了。","我晚饭吃得太咸，那天晚上就梦见自己到处找商店买矿泉水。","为了保护环境，我尽量自己带杯子，而不是每天都买瓶装的矿泉水。"],"luuy":["Lượng từ: 瓶 (chai), 箱 (thùng).","矿 (khoáng) + 泉 (suối) + 水 (nước) — dễ nhớ theo nghĩa từng chữ.","Bài khóa 3: 到处找商店买矿泉水."],"dich":[["Leo núi rất mệt, bạn nhớ mang theo hai chai nước khoáng.","爬山很累，你记得带两瓶矿泉水。"],["Trời nóng quá, tôi uống liền một hơi hết một chai nước khoáng.","天气太热了，我一口气喝完了一瓶矿泉水。"]]}],"grammar":{"title":"Ngữ pháp: 接着 — liền sau đó / tiếp tục (phân biệt với 然后)","nghia":"接着 là phó từ, biểu thị động tác sau nối tiếp ngay động tác trước về mặt thời gian (紧跟着), hoặc tiếp tục làm việc đang làm dở. 然后 là liên từ, biểu thị “sau đó”, chỉ thứ tự trước sau, hay đi với 先.","cau":["V1(了)……，接着 + (又) + V2 — làm A, liền sau đó làm B","S + 接着 + V — tiếp tục làm (cùng việc)","先 + V1，然后 + V2 — trước … sau đó …","……，接着 + S + 说 — (ai đó) nói tiếp"],"cach":["Khi hai việc nối tiếp liền nhau, có thể dùng 接着 hoặc 然后 (他工作了一年，接着/然后又考上了研究生).","接着 có nghĩa “tiếp tục làm cùng một việc” (明年还要接着学、我接着看) — 然后 không dùng được.","然后 hay đi với 先: 先……然后……; nhấn mạnh trình tự, giữa hai việc có thể có khoảng thời gian.","接着 là phó từ nên đứng sau chủ ngữ: 我接着看; 然后 là liên từ, đứng đầu vế sau: 然后我们去看电影."],"vd":["我昨天晚上做了一个特别奇怪的梦，梦到自己正在一座桥上走，走着走着，突然开过来一辆车，非常危险，接着又梦见我跳到车上，跟警察一起抓住了一个坏人。","妻子问：“老公，怎么不见你和老王打网球了呢？”丈夫说：“你愿意和一个赢了就得意，输了就不高兴的人打球吗？”“当然不愿意。我明白了，”妻子接着说，“老王也不愿意跟这样的人打。”","这本书的内容非常有趣，你看完以后先不要还，我接着看。","他毕业后在老家工作了一年，接着/然后又考上了北京大学，读研究生。","大学毕业后，他接着又考上了研究生。","咱们先去吃晚饭，然后看电影，好不好？","他已经学了一年汉语了，明年还要接着学。","这本书你看完了我接着看吧。","遇到不认识的词语，我会马上查词典，然后写在本子上。"],"loi":["Sai: 明年还要然后学 → đúng 明年还要接着学 (nghĩa tiếp tục chỉ dùng 接着).","Sai: 我们先吃饭，接着看电影 — không sai hẳn nhưng với 先 thì tự nhiên hơn là 然后.","Đặt 接着 trước chủ ngữ khi có chủ ngữ mới: 妻子接着说 (đúng), không nói 接着妻子说 với nghĩa “vợ nói tiếp”."],"dich":[["Anh ấy về nhà trước tiên tắm một cái, sau đó mới ăn cơm.","他回家以后先洗了个澡，然后才吃饭。"],["Hôm nay học đến đây thôi, ngày mai chúng ta học tiếp bài này.","今天就学到这儿，明天我们接着学这一课。"]],"table":{"title":"Phân biệt 接着 và 然后","head":["","接着","然后"],"rows":[["Từ loại","phó từ (sau chủ ngữ)","liên từ (đầu vế sau)"],["Nghĩa chung","làm A xong liền làm B","làm A xong rồi làm B"],["Nghĩa riêng","tiếp tục làm cùng một việc: 接着学、接着看","—"],["Kết hợp","hay đi với 又","hay đi với 先：先……然后……"],["Ví dụ","你接着说吧。","咱们先吃饭，然后看电影。"]]},"practice":{"title":"Luyện tập theo slide — điền 接着 / 然后 (đáp án)","head":["Câu","Đáp án"],"rows":[["你先上网看看吧，多比较比较，____再做决定。","然后"],["妹妹刚参加工作一年就买了房子，____就结了婚，今年又生了一个小男孩儿，生活得很幸福。","接着 / 然后"],["我说完了，你____说吧。","接着"],["今天的课就到这儿，下节课____讲这个问题。","接着"],["进了商店，妻子先买了一件衬衫，____又买了一条裤子。","接着 / 然后"]]}},"text":{"title":"Bài khóa 3: 王静和孙月在聊关于梦的情况","sub":"Bài khóa 3 · Vương Tĩnh và Tôn Nguyệt nói chuyện về giấc mơ","q":[["王静昨天晚上做了个什么样的梦？","Tối qua Vương Tĩnh mơ một giấc mơ thế nào?"],["会有人从来没做过梦吗？","Có người nào từ trước tới nay chưa từng nằm mơ không?"],["人们对梦进行过哪些解释？目前的研究结果是什么？","Người ta đã giải thích giấc mơ thế nào? Kết quả nghiên cứu hiện nay ra sao?"]],"lines":[["王静","我昨天晚上做了一个特别奇怪的梦，梦到自己正在一座桥上走，走着走着，突然开过来一辆车，非常危险，接着又梦见我跳到车上，跟警察一起抓住了一个坏人。","Wǒ zuótiān wǎnshang zuòle yí ge tèbié qíguài de mèng, mèngdào zìjǐ zhèngzài yí zuò qiáo shang zǒu, zǒuzhe zǒuzhe, tūrán kāi guòlai yí liàng chē, fēicháng wēixiǎn, jiēzhe yòu mèngjiàn wǒ tiàodào chē shang, gēn jǐngchá yìqǐ zhuāzhùle yí ge huàirén.","Tối qua mình mơ một giấc mơ cực kỳ kỳ lạ, mơ thấy mình đang đi trên một cây cầu, đi mãi đi mãi, đột nhiên một chiếc xe lao tới, rất nguy hiểm, rồi lại mơ thấy mình nhảy lên xe, cùng cảnh sát bắt được một kẻ xấu."],["孙月","奇怪，你怎么总能记住自己做了什么梦？我好像从来没做过梦。","Qíguài, nǐ zěnme zǒng néng jìzhù zìjǐ zuòle shénme mèng? Wǒ hǎoxiàng cónglái méi zuòguo mèng.","Lạ thật, sao cậu lúc nào cũng nhớ được mình mơ gì vậy? Hình như mình chưa bao giờ nằm mơ."],["王静","每个人都会做梦，区别只是有多有少。有的人睡醒之后还记得梦里的事情，有的人却记不清楚了。你之所以觉得从来没做过梦，只不过是忘记了。","Měi ge rén dōu huì zuòmèng, qūbié zhǐshì yǒu duō yǒu shǎo. Yǒu de rén shuìxǐng zhīhòu hái jìde mèng li de shìqing, yǒu de rén què jì bu qīngchu le. Nǐ zhī suǒyǐ juéde cónglái méi zuòguo mèng, zhǐ búguò shì wàngjì le.","Ai cũng nằm mơ, khác nhau chỉ là nhiều hay ít. Có người tỉnh dậy vẫn nhớ chuyện trong mơ, có người lại không nhớ rõ. Cậu sở dĩ thấy mình chưa từng mơ, chẳng qua là quên mất thôi."],["孙月","你说的有道理，我一般都是一觉睡到天亮。很多人认为做梦是上天要告诉他们将来会发生的一些事情，可能上天不想让我知道吧。","Nǐ shuō de yǒu dàolǐ, wǒ yìbān dōu shì yí jiào shuìdào tiān liàng. Hěn duō rén rènwéi zuòmèng shì shàngtiān yào gàosu tāmen jiānglái huì fāshēng de yìxiē shìqing, kěnéng shàngtiān bù xiǎng ràng wǒ zhīdào ba.","Cậu nói có lý, mình thường ngủ một mạch tới sáng. Nhiều người cho rằng nằm mơ là ông trời muốn báo cho họ biết những chuyện sẽ xảy ra trong tương lai, có lẽ ông trời không muốn cho mình biết chăng."],["王静","一般晚上睡觉时，身体感觉到什么，人就容易梦到什么。记得有一次，我晚饭吃得太咸，那天晚上就梦见自己到处找商店买矿泉水。","Yìbān wǎnshang shuìjiào shí, shēntǐ gǎnjué dào shénme, rén jiù róngyì mèngdào shénme. Jìde yǒu yí cì, wǒ wǎnfàn chī de tài xián, nà tiān wǎnshang jiù mèngjiàn zìjǐ dàochù zhǎo shāngdiàn mǎi kuàngquánshuǐ.","Thường thì khi ngủ buổi tối, cơ thể cảm thấy gì thì người ta dễ mơ thấy cái đó. Mình nhớ có lần ăn tối mặn quá, tối hôm đó liền mơ thấy mình đi khắp nơi tìm cửa hàng mua nước khoáng."],["孙月","很多人都试着对梦进行解释，有些人甚至专门写过这方面的书，可惜到现在仍然没有一个科学的说法。","Hěn duō rén dōu shìzhe duì mèng jìnxíng jiěshì, yǒuxiē rén shènzhì zhuānmén xiěguo zhè fāngmiàn de shū, kěxī dào xiànzài réngrán méiyǒu yí ge kēxué de shuōfǎ.","Rất nhiều người đã thử giải thích giấc mơ, có người thậm chí còn chuyên viết sách về chuyện này, tiếc là đến nay vẫn chưa có một cách lý giải khoa học."]]}},"p4":{"title":"Phần 4 · 课文 4 · Tác dụng của điện thoại di động","words":[{"hz":"付款","py":"fù kuǎn","pos":"动词 (v., li hợp) — trả tiền, thanh toán.","cau":["用 + 手机 / 信用卡 + 付款 — thanh toán bằng…","付款 + 购物 — thanh toán mua sắm","在网上 + 付款 — thanh toán trên mạng","付了款 + 再 + V — trả tiền rồi mới…"],"cum":["手机付款 (thanh toán bằng điện thoại)","网上付款 (thanh toán online)","付款方式 (phương thức thanh toán)","排队付款 (xếp hàng trả tiền)","先付款 (trả tiền trước)"],"vd":["除了打电话、发短信以外，你还可以用手机来听音乐、看电影、付款购物等。","现在很多人出门不带钱包，因为几秒钟就能用手机付好款，非常方便。","这家网站允许顾客收到东西以后再付款，所以很受大家欢迎。"],"luuy":["付款 là động từ li hợp: 付了款、付过款; không mang tân ngữ: sai 付款东西 → 给东西付款 / 买东西付款.","付款 trang trọng hơn 付钱 / 交钱 (khẩu ngữ).","Bài khóa 4: 玩儿游戏、付款购物等."],"dich":[["Bây giờ đi siêu thị mua đồ, hầu như mọi người đều thanh toán bằng điện thoại.","现在去超市买东西，几乎每个人都用手机付款。"],["Cửa hàng này chỉ nhận thanh toán tiền mặt, bạn có mang tiền theo không?","这家商店只能用现金付款，你带钱了吗？"]]},{"hz":"举","py":"jǔ","star":true,"pos":"动词 (v.) — giơ, nâng lên; nêu, đưa ra (ví dụ).","cau":["举 + 一个例子 / 举例子 — nêu một ví dụ","举 + 手 — giơ tay","举 + 起 + N — nâng … lên","举 + 办 (举办) — tổ chức"],"cum":["举例子 (nêu ví dụ)","举个例子 (lấy ví dụ)","举手 (giơ tay)","举起杯子 (nâng ly)","举手回答 (giơ tay trả lời)"],"vd":["举一个例子，迷路时，只要用手机地图查一下地址，马上就能知道怎么去那个地点。","老师问问题的时候，教室里几乎每个学生都举起了手，表示愿意回答。","为了让大家更容易理解，你最好举几个生活中的例子来说明这个问题。"],"luuy":["举例子 = 举例 (nêu ví dụ); 举个例子 hay dùng đầu câu để dẫn ví dụ.","举手 = giơ tay; 举办 = tổ chức (举办活动、举办比赛).","Bài khóa 4: 举一个例子，迷路时…"],"dich":[["Bạn có thể nêu một ví dụ để nói rõ quan điểm của mình không?","你能举一个例子来说明你的看法吗？"],["Ai biết đáp án thì giơ tay, đừng nói to cùng lúc.","知道答案的同学请举手，不要一起大声说。"]]},{"hz":"迷路","py":"mí lù","pos":"动词 (v., li hợp) — lạc đường.","cau":["S + 迷路 + 了 — bị lạc đường","在 + nơi chốn + 迷路 — lạc đường ở…","迷 + 了 + 路 — lạc đường (tách li hợp)","好像 + 迷路了 — hình như lạc đường rồi"],"cum":["迷路了 (lạc đường rồi)","容易迷路 (dễ lạc đường)","在山里迷路 (lạc trong núi)","迷了路 (đã lạc đường)","怕迷路 (sợ lạc)"],"vd":["A: 我怎么觉得咱俩好像迷路了？ B: 没有，我以前来过这儿，前面路口左转就到了。","我第一次来北京的时候迷了路，多亏一位警察帮我找到了宾馆。","这个公园特别大，如果没有地图的话，很容易迷路，所以你千万别一个人乱走。"],"luuy":["迷路 là li hợp: 迷了路 / 迷过路; không mang tân ngữ: sai 迷路北京 → 在北京迷路.","Bài khóa 4: 迷路时，只要用手机地图查一下地址…","Slide luyện tập: 我怎么觉得咱俩好像迷路了？"],"dich":[["Lần đầu đến thành phố này tôi bị lạc đường, may mà có điện thoại.","第一次来这个城市的时候我迷路了，幸好有手机。"],["Trẻ con dễ bị lạc ở những nơi đông người, bố mẹ phải để ý.","孩子在人多的地方容易迷路，父母一定要注意。"]]},{"hz":"地址","py":"dìzhǐ","star":true,"pos":"名词 (n.) — địa chỉ.","cau":["N + 的 + 地址 — địa chỉ của…","写 / 留 / 查 + 地址 — viết / để lại / tra địa chỉ","把 + 地址 + 发给 + ai — gửi địa chỉ cho ai","电子邮件地址 — địa chỉ email"],"cum":["家庭地址 (địa chỉ nhà)","公司地址 (địa chỉ công ty)","留地址 (để lại địa chỉ)","查地址 (tra địa chỉ)","邮件地址 (địa chỉ email)"],"vd":["迷路时，只要用手机地图查一下地址，马上就能知道怎么去那个地点。","请把你的地址发给我，我收到礼物以后马上给你寄过去。","如果信封上的地址写错了，即使寄出去了，朋友也收不到。"],"luuy":["地址 = địa chỉ (số nhà, đường phố — nơi để gửi thư / tìm đến); 地点 = địa điểm (nơi diễn ra sự việc).","Bài khóa 4: 用手机地图查一下地址."],"dich":[["Bạn có thể cho tôi địa chỉ nhà bạn không? Cuối tuần tôi muốn đến thăm bạn.","你能告诉我你家的地址吗？周末我想去看看你。"],["Tôi đã gửi địa chỉ khách sạn cho bạn rồi, bạn xuống máy bay thì đi taxi thẳng đến đó.","我已经把宾馆的地址发给你了，你下了飞机直接坐出租车过去吧。"]]},{"hz":"地点","py":"dìdiǎn","star":true,"pos":"名词 (n.) — địa điểm (nơi diễn ra sự việc, hoạt động).","cau":["会议 / 活动 / 考试 + 地点","时间和地点 — thời gian và địa điểm","地点 + 改到 + nơi chốn — địa điểm đổi sang…","去 + 那个地点 — đến địa điểm đó"],"cum":["会议地点 (địa điểm họp)","考试地点 (địa điểm thi)","时间和地点 (thời gian và địa điểm)","改地点 (đổi địa điểm)","见面地点 (chỗ gặp)"],"vd":["联系过了，我已经通知他会议地点改到首都饭店了。","十一月七日上午八点有中国文化研讨会，地点在图书馆三楼会议室，希望大家准时参加。","既然活动的时间和地点都确定了，你就赶快在网上发个通知吧。"],"luuy":["地点 = nơi xảy ra hoạt động (会议地点); 地址 = địa chỉ cụ thể để gửi thư / tìm nhà.","Thường đi cặp: 时间、地点.","Bài khóa 4: 马上就能知道怎么去那个地点."],"dich":[["Thời gian và địa điểm thi đã được thông báo trên trang web của trường.","考试的时间和地点已经在学校的网站上通知了。"],["Vì trời mưa, địa điểm buổi hoạt động được đổi từ công viên sang thư viện.","因为下雨，活动的地点从公园改到了图书馆。"]]}],"grammar":{"title":"Ngữ pháp: 除此以外 — ngoài điều này ra","nghia":"除此以外 (= 除此之外) nghĩa là “除了这个（指前面所说的内容）以外” — ngoài điều vừa nói ra. 此 = cái này, chỉ nội dung phía trước. Dùng để bổ sung thêm thông tin (thường có 还 / 也) hoặc loại trừ (thường có 没有 / 不 / 几乎再……不).","cau":["A……。除此以外，(S) + 还 / 也 + B — ngoài A ra còn B (bổ sung)","A……，但除此以外 + 没有 / 几乎再找不到 + …… — ngoài A ra không có… (loại trừ)","除此以外 = 除此之外","A……，除此以外，还因为…… — ngoài lý do A còn vì…"],"cach":["Đứng đầu câu / đầu vế sau, sau dấu phẩy hoặc dấu chấm; theo sau thường là dấu phẩy.","Bổ sung: 除此以外，你还可以用它来听音乐…","Loại trừ: 兄弟俩长得很像，但除此以外几乎再找不到其他共同点.","Khác 除了……以外: 除了 cần tân ngữ cụ thể ở giữa (除了打电话以外); 除此以外 đã có 此 thay cho nội dung trước đó."],"vd":["他和弟弟同一天出生，兄弟俩长得很像，但除此以外几乎再找不到其他共同点。","……打电话、发短信已经成了人们普遍使用的联系方法。除此以外，你还可以用它来听音乐、看电影、阅读、玩儿游戏、付款购物等，这大大方便了人们的生活。","北方人过年时爱吃饺子，是因为饺子味道鲜美，除此以外，还因为人们忙了一年，过年时全家人坐在一起包饺子，是很好的交流机会。","了解顾客的实际需要十分重要。买东西时，顾客当然会考虑它的质量和价格，除此之外，服务质量也非常重要。","冬季皮肤往往容易变得干燥，女性朋友尤其要注意保护皮肤。应该选择保湿的护肤品，除此之外，还要经常用面膜。","骑自行车是一种很好的、锻炼身体的方式，除此之外，还可以交到很多朋友。"],"loi":["Sai: 除此以外打电话，还可以… → 除此以外 không mang tân ngữ; muốn nêu tân ngữ dùng 除了打电话以外.","Dùng 除此以外 khi phía trước chưa nói gì: 此 phải chỉ nội dung đã nêu.","Vế sau quên 还 / 也 khiến câu không rõ nghĩa bổ sung: nên nói 除此以外，还……"],"dich":[["Học ngoại ngữ phải nghe nhiều nói nhiều, ngoài ra còn phải hiểu văn hoá của nước đó.","学外语要多听多说，除此以外，还要了解那个国家的文化。"],["Căn hộ này gần tàu điện ngầm, ngoài ra chẳng có ưu điểm gì khác.","这个房子离地铁站很近，但除此以外没有别的优点了。"]],"table":{"title":"除此以外 và 除了……以外","head":["","除此以外","除了……以外"],"rows":[["Cấu tạo","此 thay cho nội dung đã nói","giữa 除了 và 以外 có tân ngữ cụ thể"],["Vị trí","đầu câu / đầu vế sau","đầu câu hoặc sau chủ ngữ"],["Ví dụ","手机能打电话。除此以外，还能付款。","除了打电话以外，手机还能付款。"]]},"practice":{"title":"Luyện tập theo slide — chọn vế phù hợp (đáp án)","head":["Câu","Vế sau"],"rows":[["了解顾客的实际需要十分重要。买东西时，顾客当然会考虑它的质量和价格，____","A: 除此之外，服务质量也非常重要。"],["冬季皮肤往往容易变得干燥，女性朋友尤其要注意保护皮肤。应该选择保湿的护肤品，____","C: 除此之外，还要经常用面膜。"],["骑自行车是一种很好的、锻炼身体的方式，____","B: 除此之外，还可以交到很多朋友。"]]}},"text":{"title":"Bài khóa 4: 手机的作用","sub":"Bài khóa 4 · Tác dụng của điện thoại di động","q":[["手机都有哪些作用？迷路时怎么用手机帮忙？","Điện thoại có những tác dụng gì? Khi lạc đường dùng điện thoại giúp đỡ thế nào?"],["为什么说现代人的生活越来越离不开手机了？","Vì sao nói cuộc sống của người hiện đại ngày càng không rời được điện thoại?"]],"lines":[["","现在手机不但价格降低了，而且作用也越来越大，打电话、发短信已经成了人们普遍使用的联系方法。","Xiànzài shǒujī búdàn jiàgé jiàngdī le, érqiě zuòyòng yě yuè lái yuè dà, dǎ diànhuà, fā duǎnxìn yǐjīng chéngle rénmen pǔbiàn shǐyòng de liánxì fāngfǎ.","Bây giờ điện thoại không những giá đã giảm mà tác dụng cũng ngày càng lớn, gọi điện, nhắn tin đã trở thành cách liên lạc mọi người dùng phổ biến."],["","除此以外，你还可以用它来听音乐、看电影、阅读、玩儿游戏、付款购物等，这大大方便了人们的生活。","Chú cǐ yǐwài, nǐ hái kěyǐ yòng tā lái tīng yīnyuè, kàn diànyǐng, yuèdú, wánr yóuxì, fùkuǎn gòuwù děng, zhè dàdà fāngbiànle rénmen de shēnghuó.","Ngoài ra, bạn còn có thể dùng nó để nghe nhạc, xem phim, đọc sách, chơi game, thanh toán mua sắm…, điều này làm cuộc sống con người thuận tiện hơn rất nhiều."],["","举一个例子，迷路时，只要用手机地图查一下地址，马上就能知道怎么去那个地点。","Jǔ yí ge lìzi, mílù shí, zhǐyào yòng shǒujī dìtú chá yíxià dìzhǐ, mǎshàng jiù néng zhīdào zěnme qù nàge dìdiǎn.","Lấy một ví dụ, khi lạc đường, chỉ cần dùng bản đồ trên điện thoại tra địa chỉ, lập tức biết cách đến địa điểm đó."],["","现在的手机更像是一部可以拿在手中的电脑，现代人的生活已经越来越离不开手机了。","Xiànzài de shǒujī gèng xiàng shì yí bù kěyǐ ná zài shǒu zhōng de diànnǎo, xiàndài rén de shēnghuó yǐjīng yuè lái yuè lí bu kāi shǒujī le.","Điện thoại bây giờ giống một chiếc máy tính có thể cầm trên tay hơn, cuộc sống của người hiện đại đã ngày càng không thể rời điện thoại."]]},"zhong":{"title":"Chữ 点 tạo từ: 地点、特点、优点、缺点、重点","intro":"点 (diǎn) vốn là “chấm, điểm”; khi đứng cuối từ, 点 mang nghĩa “điểm, mặt, phương diện” của sự vật: 地点 (nơi chốn diễn ra việc), 特点 (đặc điểm), 优点 (ưu điểm), 缺点 (khuyết điểm), 重点 (trọng điểm). Gặp từ có 点 ở cuối, có thể đoán nghĩa là “một điểm / một mặt” nào đó. Ngoài ra: 共同点 (điểm chung — ví dụ phần 除此以外), 观点 (quan điểm).","head":["Từ","Pinyin","Loại từ","Nghĩa","Ví dụ (slide)"],"rows":[["地点","dìdiǎn","danh từ","địa điểm","A: 你联系马记者了吗？ B: 联系过了，我已经通知他会议地点改到首都饭店了。"],["特点","tèdiǎn","danh từ","đặc điểm","A: 你对我们国家的文化了解多少？ B: 我知道中国功夫很厉害，京剧也很有特点。"],["优点","yōudiǎn","danh từ","ưu điểm","人应该学会认识自己。不仅要看到自己的优点，……"],["缺点","quēdiǎn","danh từ","khuyết điểm","……也要了解自己的缺点，并且要努力改掉缺点。只有这样，才会逐渐变得成熟起来。"],["重点","zhòngdiǎn","danh từ","trọng điểm","A: 材料这么厚，我估计看不完了。 B: 复习要注意方法，复习重点内容应该来得及。"]],"opts":["地点","特点","优点","缺点","重点"],"ptitle":"Luyện tập theo slide — điền từ có chữ 点","practice":[["教育学生时，要根据学生的____选择不同的方法。","特点"],["现在有个通知，十一月七日上午八点有中国文化研讨会，____在图书馆三楼会议室，希望大家准时参加。","地点"],["由于时间限制，这份材料我就不向大家详细介绍了，我只对其中的____简单说明一下。","重点"],["A: 你对小李的印象怎么样？ B: 他的____是有礼貌，诚实，能吃苦，缺点是太马虎、太粗心了，不适合我们的工作。","优点"],["A: 你对小李的印象怎么样？ B: 他的优点是有礼貌，诚实，能吃苦，____是太马虎、太粗心了，不适合我们的工作。","缺点"]]}},"p5":{"title":"Phần 5 · 课文 5 · Làng toàn cầu","words":[{"hz":"世纪","py":"shìjì","pos":"名词 (n.) — thế kỷ (100 năm).","cau":["Số + 世纪 — thế kỷ thứ…","在 + 二十一世纪 — ở thế kỷ 21","上 / 这 / 下 + 个世纪 — thế kỷ trước / này / sau","世纪 + 初 / 末 — đầu / cuối thế kỷ"],"cum":["二十一世纪 (thế kỷ 21)","上个世纪 (thế kỷ trước)","本世纪 (thế kỷ này)","世纪初 (đầu thế kỷ)","半个世纪 (nửa thế kỷ)"],"vd":["21世纪，我们的生活发生了巨大变化，几千公里以外的国家，现在乘坐飞机不过是几个小时。","这座桥是上个世纪五十年代修建的，到现在仍然非常结实。","随着科学技术的发展，下个世纪人们的生活方式恐怕会跟现在完全不一样。"],"luuy":["21世纪 đọc: 二十一世纪 (èrshíyī shìjì).","上个世纪八十年代 = thập niên 80 của thế kỷ trước.","Bài khóa 5: 21世纪，我们的生活发生了巨大变化."],"dich":[["Vào thế kỷ 21, Internet đã trở thành một phần không thể thiếu trong cuộc sống.","在二十一世纪，互联网已经成了生活中不能缺少的一部分。"],["Ngôi nhà này được xây từ thế kỷ trước, đến nay đã gần một trăm năm.","这座房子是上个世纪建的，到现在已经快一百年了。"]]},{"hz":"邮局","py":"yóujú","pos":"名词 (n.) — bưu điện, bưu cục.","cau":["去 + 邮局 + 寄 + 信 / 东西 — đến bưu điện gửi…","在 + 邮局 + 工作","连邮局都不用去 — ngay cả bưu điện cũng không cần đến","附近 + 有没有 + 邮局"],"cum":["去邮局 (đi bưu điện)","在邮局寄信 (gửi thư ở bưu điện)","邮局工作人员 (nhân viên bưu điện)","附近的邮局 (bưu điện gần đây)","邮局门口 (cửa bưu điện)"],"vd":["原来寄信需要好几天，现在连邮局都不用去，只要在家里上网发个电子邮件就行了。","我要去邮局给爷爷奶奶寄一些家乡的特产，你要是不忙的话，陪我一起去吧。","即使到了网络时代，过节的时候邮局里仍然有不少人排队寄礼物。"],"luuy":["局 = cục, sở: 邮局 (bưu điện), 警察局 (đồn cảnh sát).","Bài khóa 5: 现在连邮局都不用去 (连……都……: ngay cả … cũng…)."],"dich":[["Gần nhà tôi có một bưu điện, mỗi lần gửi đồ về nước tôi đều đến đó.","我家附近有一个邮局，每次往国内寄东西我都去那儿。"],["Bây giờ ít người đến bưu điện gửi thư, phần lớn đều gửi email.","现在很少有人去邮局寄信了，大部分人都发电子邮件。"]]},{"hz":"信封","py":"xìnfēng","pos":"名词 (n.) — phong bì (thư).","cau":["写 + 信封 — ghi phong bì","把 + 信 + 放进信封里","信封 + 上 + 写着 + 地址 — trên phong bì ghi địa chỉ","一个 + 信封"],"cum":["写信封 (ghi phong bì)","一个信封 (một chiếc phong bì)","红信封 (phong bì đỏ)","信封上的地址 (địa chỉ trên phong bì)","装进信封 (cho vào phong bì)"],"vd":["用不了一分钟，远处的朋友就能收到电子邮件，比写信封用的时间都短。","他把写好的信放进信封里，又仔细检查了一遍信封上的地址才寄出去。","过春节的时候，长辈会把钱放在红信封里送给孩子，人们把它叫作“红包”。"],"luuy":["Lượng từ: 个.","信 (thư) — 信封 (phong bì) — 地址 (địa chỉ) — 邮局 (bưu điện): nhóm từ cùng chủ đề gửi thư.","Bài khóa 5: 比写信封用的时间都短."],"dich":[["Bạn ghi sai địa chỉ trên phong bì rồi, thư này gửi đi người ta sẽ không nhận được.","你把信封上的地址写错了，这封信寄出去别人也收不到。"],["Cô ấy bỏ bức ảnh vào phong bì rồi gửi cho người bạn ở nước ngoài.","她把照片放进信封里，寄给了在国外的朋友。"]]},{"hz":"收","py":"shōu","star":true,"pos":"动词 (v.) — nhận (thư, quà, tiền); thu, cất dọn.","cau":["收 + 到 + N — nhận được","收 + 信 / 礼物 / 邮件 / 钱","收 + 好 / 起来 — cất kỹ, cất đi","收拾 — dọn dẹp (từ ghép)"],"cum":["收到邮件 (nhận được email)","收礼物 (nhận quà)","收信 (nhận thư)","收钱 (thu tiền)","收好 (cất kỹ)"],"vd":["只要在家里上网发个电子邮件，用不了一分钟，远处的朋友就能收到。","我昨天就把材料发给你了，你是否已经收到了？如果没有，我再发一次。","这些照片很重要，你千万要收好，否则丢了就再也找不回来了。"],"luuy":["收到 = nhận được (kết quả); 收 dùng một mình nhiều nghĩa: 收钱 (thu tiền), 收衣服 (thu quần áo vào).","Trái nghĩa: 发 (gửi) / 寄 (gửi qua bưu điện): 发邮件 ↔ 收邮件.","Bài khóa 5: 远处的朋友就能收到."],"dich":[["Bạn đã nhận được email tôi gửi tối qua chưa?","你收到我昨天晚上发的邮件了吗？"],["Hôm sinh nhật tôi nhận được rất nhiều quà, quý nhất là tấm thiệp mẹ tự làm.","生日那天我收到了很多礼物，最珍贵的是妈妈自己做的卡片。"]]},{"hz":"网站","py":"wǎngzhàn","pos":"名词 (n.) — trang web, website.","cau":["打开 + 网站 — mở trang web","在 + 网站上 + V — trên trang web…","N + 的 + 网站 (学校的网站)","上 + 网站 + 查 — lên trang web tra"],"cum":["打开网站 (mở trang web)","学校网站 (trang web của trường)","购物网站 (trang mua sắm)","新闻网站 (trang tin tức)","网站地址 (địa chỉ trang web)"],"vd":["以前外地的新闻要几天后才能知道，现在只要打开网站，任何信息都可以在第一时间获得。","考试的时间和地点已经在学校的网站上通知了，你自己去看一下吧。","这个购物网站的东西虽然便宜，但是质量不一定好，你买以前最好先看看别人的评价。"],"luuy":["站 = trạm; 网站 = “trạm trên mạng”. Phân biệt 车站 (bến xe), 地铁站 (ga tàu điện ngầm).","Lượng từ: 个 / 家 (一家网站).","Bài khóa 5: 现在只要打开网站，任何信息都可以在第一时间获得."],"dich":[["Thông tin tuyển sinh năm nay đều có trên trang web của trường, bạn có thể vào tra.","今年的招生信息都在学校的网站上，你可以上去查一下。"],["Tôi thường mua sách trên trang web này vì vừa rẻ vừa giao hàng nhanh.","我常常在这个网站上买书，因为又便宜又送得快。"]]},{"hz":"信息","py":"xìnxī","star":true,"pos":"名词 (n.) — thông tin, tin tức; (khẩu ngữ) tin nhắn.","cau":["获得 / 得到 + 信息 — có được thông tin","任何 + 信息 — bất cứ thông tin nào","发 + 信息 — gửi tin nhắn","个人信息 — thông tin cá nhân"],"cum":["获得信息 (thu được thông tin)","个人信息 (thông tin cá nhân)","有用的信息 (thông tin hữu ích)","信息技术 (công nghệ thông tin)","发信息 (nhắn tin)"],"vd":["现在只要打开网站，任何信息都可以在第一时间获得。","网上的信息虽然多，但不一定都是对的，我们应该学会判断。","为了保护个人信息的安全，千万不要随便把密码告诉别人。"],"luuy":["信息 (thông tin, danh từ không đếm) ≠ 消息 (tin tức về một sự việc: 好消息).","信息 khẩu ngữ = tin nhắn: 给我发个信息 (= 发短信).","Bài khóa 5: 任何信息都可以在第一时间获得."],"dich":[["Internet giúp chúng ta có được rất nhiều thông tin hữu ích, nhưng cũng phải chú ý bảo vệ thông tin cá nhân.","互联网让我们获得了很多有用的信息，但是也要注意保护个人信息。"],["Đến nơi nhớ nhắn tin cho mẹ, để mẹ khỏi lo.","到了以后记得给妈妈发个信息，免得她担心。"]]}],"grammar":{"title":"Ngữ pháp: 把……叫作…… — gọi … là …","nghia":"把 A 叫作 B biểu thị B là tên gọi của A (“gọi A là B”). Đây là một dạng câu chữ 把: tân ngữ A được đưa lên trước động từ 叫作, sau 叫作 là tên gọi, thường đặt trong ngoặc kép “”.","cau":["S + 把 + A + 叫作 + “B” — (ai) gọi A là B","人们 / 我们 + 把 + A + 叫作 + B","人们习惯上 + 把 + A + 叫作 + B","A + 被 + 叫作 + B — A được gọi là B"],"cach":["Chủ ngữ thường là 人们、我们、大家 (người ta) — tên gọi mang tính chung.","A là sự vật/người/hiện tượng đã nhắc đến; có thể dùng đại từ thay: 人们把它叫作“母亲河”.","B (tên gọi) thường để trong ngoặc kép.","叫作 có thể viết 叫做; nói ngắn: A 叫 B (这本书叫……)."],"vd":["现代科学技术的发展让全世界变得越来越小，所以现在人们都把地球叫作“地球村”。","黄河是中国第二大河，从中国西部流向东部，全长5464公里，人们把它叫作“母亲河”。","中国人搬了新家后，一般都会邀请亲戚朋友到家里吃顿饭，热闹一下。人们把这个习惯叫作“暖房”。","东西的质量和价格是有联系的，质量好的东西一般价格也比较高，人们习惯上把这种情况叫作“一分钱一分货”。","中国有56个民族，其中汉族人的数量最多，汉族以外的55个民族由于人数较少，我们把人数较少的民族叫作“少数民族”。","在汉语里，像“海”“河”这些字左边的部分是一样的，我们把“氵”叫作“三点水”。"],"loi":["Sai: 人们叫作地球“地球村” → đúng 人们把地球叫作“地球村”.","Sai: 把它叫“母亲河”作 → 叫作 không tách.","Quên chủ thể A sau 把: sai 人们把叫作“暖房” → phải có 这个习惯."],"dich":[["Người Trung Quốc gọi Tết Âm lịch là “Lễ Xuân”.","中国人把农历新年叫作“春节”。"],["Vì Thành phố Hồ Chí Minh rất náo nhiệt, nhiều người gọi nó là “thành phố không ngủ”.","因为胡志明市非常热闹，很多人把它叫作“不夜城”。"]],"table":{"title":"Cách nói tên gọi","head":["Cấu trúc","Ví dụ","Ghi chú"],"rows":[["把 A 叫作 B","人们把地球叫作“地球村”。","nhấn mạnh hành động đặt tên / gọi"],["A 被叫作 B","地球被叫作“地球村”。","câu bị động"],["A 叫 B","这本书叫《新十万个为什么》。","khẩu ngữ, nói tên trực tiếp"]]},"practice":{"title":"Luyện tập theo slide — chọn vế phù hợp (đáp án)","head":["Câu","Vế sau"],"rows":[["东西的质量和价格是有联系的，质量好的东西一般价格也比较高，____","A: 人们习惯上把这种情况叫作“一分钱一分货”。"],["中国有56个民族，其中汉族人的数量最多，汉族以外的55个民族由于人数较少，____","C: 我们把人数较少的民族叫作“少数民族”。"],["在汉语里，像“海”“河”这些字左边的部分是一样的，____","B: 我们把“氵”叫作“三点水”。"]]}},"text":{"title":"Bài khóa 5: 地球村","sub":"Bài khóa 5 · Làng toàn cầu","q":[["我们的生活发生了哪些变化？请举例说明。","Cuộc sống của chúng ta đã có những thay đổi gì? Hãy nêu ví dụ."],["为什么人们把地球叫作“地球村”？","Vì sao người ta gọi Trái Đất là “làng toàn cầu”?"]],"lines":[["","21世纪，我们的生活发生了巨大变化，几千公里以外的国家，以前坐船需要几个月，现在乘坐飞机不过是几个小时。","Èrshíyī shìjì, wǒmen de shēnghuó fāshēngle jùdà biànhuà, jǐ qiān gōnglǐ yǐwài de guójiā, yǐqián zuò chuán xūyào jǐ ge yuè, xiànzài chéngzuò fēijī búguò shì jǐ ge xiǎoshí.","Thế kỷ 21, cuộc sống của chúng ta đã có thay đổi to lớn, những đất nước cách xa mấy nghìn cây số, trước kia đi thuyền mất mấy tháng, bây giờ đi máy bay chẳng qua chỉ vài tiếng."],["","原来寄信需要好几天，现在连邮局都不用去，只要在家里上网发个电子邮件，用不了一分钟，远处的朋友就能收到，比写信封用的时间都短。","Yuánlái jì xìn xūyào hǎo jǐ tiān, xiànzài lián yóujú dōu bú yòng qù, zhǐyào zài jiā li shàngwǎng fā ge diànzǐ yóujiàn, yòng bu liǎo yì fēnzhōng, yuǎnchù de péngyou jiù néng shōudào, bǐ xiě xìnfēng yòng de shíjiān dōu duǎn.","Trước kia gửi thư phải mất mấy ngày, bây giờ ngay cả bưu điện cũng không cần đến, chỉ cần ở nhà lên mạng gửi email, chưa tới một phút bạn bè ở xa đã nhận được, còn nhanh hơn thời gian ghi phong bì."],["","以前外地的新闻要几天后才能知道，现在只要打开网站，任何信息都可以在第一时间获得。","Yǐqián wàidì de xīnwén yào jǐ tiān hòu cái néng zhīdào, xiànzài zhǐyào dǎkāi wǎngzhàn, rènhé xìnxī dōu kěyǐ zài dì yī shíjiān huòdé.","Trước kia tin tức nơi khác phải mấy ngày sau mới biết, bây giờ chỉ cần mở trang web, bất cứ thông tin nào cũng có được ngay lập tức."],["","现代科学技术的发展让世界变得越来越小，所以现在人们都把地球叫作“地球村”。","Xiàndài kēxué jìshù de fāzhǎn ràng shìjiè biàn de yuè lái yuè xiǎo, suǒyǐ xiànzài rénmen dōu bǎ dìqiú jiàozuò “dìqiú cūn”.","Sự phát triển của khoa học kỹ thuật hiện đại khiến thế giới ngày càng nhỏ lại, vì vậy bây giờ người ta đều gọi Trái Đất là “làng toàn cầu”."]]}},"meta":{"num":18,"seal":"十八","zh":"第18课 科技与世界","vn":"Khoa học công nghệ và thế giới","topic":["Chủ đề: đời sống khoa học công nghệ. Hội thoại: sách phổ biến khoa học, ảnh hưởng của Internet, giải thích về giấc mơ.","Đoạn văn: “手机的作用” (tác dụng của điện thoại), “地球村” (làng toàn cầu)."],"gram":["是否 (có… hay không = 是不是)","受不了 (không chịu nổi)","接着 (liền sau đó / tiếp tục) — phân biệt với 然后","除此以外 (ngoài điều này ra)","把……叫作…… (gọi … là …)"],"vocabNote":"32 từ mới chia theo 5 phần bài khóa (30 từ đại cương HSK 4); 方式、抓 là từ ngoài đại cương. Tên riêng: 孙月、王静、李老师、高老师、《新十万个为什么》.","zNote":"Chữ 点 tạo từ: 地点、特点、优点、缺点、重点 (cuối Phần 4).","ztab":"Chữ 点","zpart":"p4","gramGame":"是否 · 受不了 · 接着/然后 · 除此以外 · 把……叫作…… · chữ 点","layout":[["Phần 1","降落、火、作者、交通、技术、是否","是否","课文 1"],["Phần 2","秒、方式、受不了、日记、安全、密码、允许","受不了","课文 2"],["Phần 3","座、桥、危险、接着、警察、抓、咸、矿泉水","接着 (辨析 然后)","课文 3"],["Phần 4","付款、举、迷路、地址、地点","除此以外; chữ 点","课文 4"],["Phần 5","世纪、邮局、信封、收、网站、信息","把……叫作……","课文 5"]],"refs":["Giáo trình HSK标准教程4 (下) — 第18课 và slide bài giảng đi kèm.","Thứ tự 32 từ đối chiếu với bộ thẻ “Lesson 18: 科技与世界” (Brainscape)."]},"short":{"降落":"hạ cánh","火":"hot, đắt khách","作者":"tác giả","交通":"giao thông","技术":"kỹ thuật, công nghệ","是否":"có … hay không","秒":"giây","方式":"phương thức, cách","受不了":"không chịu nổi","日记":"nhật ký","安全":"an toàn","密码":"mật khẩu","允许":"cho phép","座":"(lượng từ: núi, cầu, toà nhà)","桥":"cây cầu","危险":"nguy hiểm","接着":"liền sau đó, tiếp tục","警察":"cảnh sát","抓":"bắt, nắm","咸":"mặn","矿泉水":"nước khoáng","付款":"thanh toán","举":"giơ; nêu (ví dụ)","迷路":"lạc đường","地址":"địa chỉ","地点":"địa điểm","世纪":"thế kỷ","邮局":"bưu điện","信封":"phong bì","收":"nhận","网站":"trang web","信息":"thông tin"},"gs":{"p1":[{"f":"S + 是否 + V / Adj","use":"Hỏi “có… hay không” một cách trang trọng. 是否 đứng sau chủ ngữ, trước vị ngữ; không thêm 吗.","ex":["你明天是否参加会议，请今天告诉我。","这个办法是否有效，还要再试试才知道。"],"t":[{"q":"你____同意我们的意见，请举手表示。","o":["是否","是不是吗","否"],"a":0,"e":"是否 + 同意; không thêm 吗."},{"type":"order","tokens":["他","明天","是否","能","来","还","不清楚"]}]},{"f":"不知道 / 不清楚 + S + 是否 + V","use":"Câu hỏi gián tiếp: nói mình không chắc một việc có xảy ra hay không. Rất hay gặp trong HSK đọc hiểu.","ex":["不过她这么小，我不知道她是否能读懂。","我不清楚他是否还在这家公司工作。"],"t":[{"q":"我不知道____。","o":["她是否能读懂","是否她能读懂","她能是否读懂"],"a":0,"e":"Thứ tự: chủ ngữ + 是否 + 能 + V."}]},{"f":"查一下 / 问一问 + 是否 + V","use":"Dùng khi kiểm tra, hỏi xem một tình huống có hay không (còn vé, còn phòng…).","ex":["您稍等，我查一下是否还有票。","你去问一问图书馆是否允许带水进去。"],"t":[{"q":"麻烦你帮我改签到后天的同一航班。——您稍等，我查一下____。","o":["是否还有票","是否有票吗","还有票是否"],"a":0,"e":"查一下 + 是否 + 还有票."}]},{"f":"A + 是否 + Adj，跟 / 对 + …… + 有关系 / 有影响","use":"Cụm “A có… hay không” làm chủ ngữ của cả câu, phía sau nói về mối liên hệ / ảnh hưởng.","ex":["婚姻是否幸福跟这个没有关系。","一个人对自己要求是否严格，对于他离成功的远近有着重要的影响。"],"t":[{"type":"order","tokens":["考试","是否","顺利","跟","你","是否","认真","复习","有关系"]}]}],"p2":[{"f":"S + 受不了 + ai / N","use":"Không chịu nổi một người hay một sự vật. Hay thêm 真 / 实在 để nhấn mạnh, cuối câu có 了.","ex":["我真的受不了你了，你到底还要逛多久？","我实在受不了这样的天气。"],"t":[{"q":"你到底还要逛多久？我真的____你了。","o":["受不了","受得了","忍不住"],"a":0,"e":"受不了 + ai: chịu hết nổi ai đó."}]},{"f":"S + 受不了 + V-cụm","use":"Không chịu nổi việc phải làm gì đó (thường xuyên, lặp lại).","ex":["可是我受不了天天加班。","他受不了每天坐两个小时的地铁去上班。"],"t":[{"type":"order","tokens":["我","实在","受不了","天天","加班"]},{"q":"你怎么又想换工作了？——____","o":["可是我受不了天天加班。","是你穿得太多了。","我现在就收拾。"],"a":0,"e":"Theo slide: lý do đổi việc."}]},{"f":"N + 实在 / 真 + 受不了 (了)","use":"受不了 đứng một mình làm vị ngữ, chủ ngữ có thể là bộ phận cơ thể (眼睛、耳朵) hoặc người.","ex":["不过天天对着电脑看，眼睛实在受不了。","开一下窗吧，受不了了，太热了。"],"t":[{"q":"天天对着电脑看，眼睛实在____。","o":["受不了","不受了","没受了"],"a":0,"e":"Không nói 不受了 / 没受了."}]},{"f":"Adj / V + 得 + 受不了","use":"Bổ ngữ mức độ: … đến mức không chịu nổi (热得受不了、累得受不了).","ex":["房间里热得受不了。","这几天加班，我累得受不了。"],"t":[{"type":"order","tokens":["今天","热","得","受不了"]}]}],"p3":[{"f":"V1……，接着 + (又) + V2","use":"Hai hành động nối nhau liền mạch: làm xong A liền làm B. 接着 đứng sau chủ ngữ (nếu có), hay đi với 又.","ex":["大学毕业后，他接着又考上了研究生。","她先买了一件衬衫，接着又买了一条裤子。"],"t":[{"q":"他毕业后在老家工作了一年，____又考上了北京大学。","o":["接着","以后","然而"],"a":0,"e":"接着又 + V: liền sau đó lại…"}]},{"f":"S + 接着 + V (tiếp tục cùng việc)","use":"Tiếp tục làm việc đang dở hoặc người khác vừa làm — nghĩa này 然后 không dùng được.","ex":["他已经学了一年汉语了，明年还要接着学。","这本书你看完了我接着看吧。"],"t":[{"q":"我说完了，你____说吧。","o":["接着","然后","而且"],"a":0,"e":"Tiếp tục nói → 接着."},{"type":"order","tokens":["明年","我","还要","接着","学","汉语"]}]},{"f":"先 + V1，然后 + V2","use":"Nêu trình tự trước – sau; 然后 là liên từ, đứng đầu vế sau, thường đi với 先.","ex":["咱们先去吃晚饭，然后看电影，好不好？","遇到不认识的词语，我会马上查词典，然后写在本子上。"],"t":[{"q":"你先上网看看吧，多比较比较，____再做决定。","o":["然后","接着","于是"],"a":0,"e":"先……然后……"}]},{"f":"……，S + 接着 + 说","use":"Kể chuyện: một người nói tiếp ngay sau câu trước (妻子接着说).","ex":["“我明白了，”妻子接着说，“老王也不愿意跟这样的人打。”","他喝了口水，接着说下去。"],"t":[{"type":"order","tokens":["今天的课","就到这儿","下节课","接着","讲"]}]}],"p4":[{"f":"A……。除此以外，(S) + 还 / 也 + B","use":"Bổ sung thông tin: ngoài A (đã nói) còn B. Vế sau thường có 还 / 也.","ex":["除此以外，你还可以用它来听音乐、看电影。","顾客当然会考虑质量和价格，除此之外，服务质量也非常重要。"],"t":[{"q":"骑自行车是一种很好的锻炼身体的方式，____","o":["除此之外，还可以交到很多朋友。","除此之外，服务质量也非常重要。","除此之外，还要经常用面膜。"],"a":0,"e":"Theo slide."}]},{"f":"A……，但除此以外 + 没有 / 几乎再找不到 + ……","use":"Loại trừ: ngoài A ra thì không có gì khác.","ex":["兄弟俩长得很像，但除此以外几乎再找不到其他共同点。","这里交通很方便，但除此以外没有别的优点了。"],"t":[{"type":"order","tokens":["兄弟俩","长得很像","但","除此以外","没有","其他","共同点"]}]},{"f":"……，是因为 A，除此以外，还因为 B","use":"Nêu nhiều nguyên nhân: ngoài lý do A còn vì B.","ex":["北方人过年时爱吃饺子，是因为饺子味道鲜美，除此以外，还因为全家人坐在一起包饺子是很好的交流机会。","我选择这家公司是因为收入高，除此以外，还因为离家近。"],"t":[{"q":"我喜欢这个城市，是因为这里的风景很美，____，还因为这里的人很热情。","o":["除此以外","除了以外","此以外"],"a":0,"e":"Cấu trúc cố định: 除此以外."}]},{"f":"除此以外 vs 除了 + N + 以外","use":"除此以外 thay cho nội dung câu trước; nếu muốn nêu cụ thể, dùng 除了……以外.","ex":["手机能打电话。除此以外，还能付款购物。","除了打电话以外，手机还能付款购物。"],"t":[{"q":"____打电话以外，手机还能用来付款。","o":["除了","除此","除此以外"],"a":0,"e":"Có tân ngữ cụ thể (打电话) → 除了……以外."}]}],"p5":[{"f":"S + 把 + A + 叫作 + “B”","use":"Gọi A là B; B là tên gọi, thường trong ngoặc kép. Chủ ngữ hay là 人们 / 我们.","ex":["现在人们都把地球叫作“地球村”。","我们把“氵”叫作“三点水”。"],"t":[{"type":"order","tokens":["人们","把","地球","叫作","“地球村”"]},{"q":"在汉语里，我们____“氵”叫作“三点水”。","o":["把","被","给"],"a":0,"e":"把 A 叫作 B."}]},{"f":"人们 + 把 + 它 / 这个…… + 叫作 + B","use":"Dùng đại từ 它 / 这个习惯 / 这种情况 thay cho A đã nói ở câu trước.","ex":["黄河全长5464公里，人们把它叫作“母亲河”。","人们把这个习惯叫作“暖房”。"],"t":[{"q":"质量好的东西一般价格也比较高，人们习惯上把这种情况叫作____。","o":["“一分钱一分货”","“少数民族”","“三点水”"],"a":0,"e":"Theo slide."}]},{"f":"A + 被 + 叫作 + B","use":"Dạng bị động: A được gọi là B (không cần nói ai gọi).","ex":["地球被叫作“地球村”。","黄河被叫作“母亲河”。"],"t":[{"q":"黄河____叫作“母亲河”。","o":["被","把","让……把"],"a":0,"e":"Câu bị động: A 被叫作 B."}]},{"f":"A 叫 B (khẩu ngữ)","use":"Nói tên trực tiếp, không nhấn mạnh hành động đặt tên.","ex":["有一本书叫《新十万个为什么》。","北京有一座山，叫香山。"],"t":[{"type":"order","tokens":["我们","把","人数较少的民族","叫作","“少数民族”"]}]}]},"gex":{"p1":[{"q":"一个人对自己要求是否严格，____","o":["对于他离成功的远近有着重要的影响。","您稍等，我查一下是否还有票。","应该冷静地想想他们的意见是否是对的。"],"a":0,"e":"Ghép câu theo slide."},{"q":"当我们听到批评时，____","o":["应该冷静地想想他们提出的意见和建议是否是对的。","对于他离成功的远近有着重要的影响。","您稍等，我查一下是否还有票。"],"a":0,"e":"Ghép câu theo slide."},{"q":"麻烦你帮我改签到后天的同一航班。——____","o":["您稍等，我查一下是否还有票。","对于他离成功的远近有着重要的影响。","应该冷静地想想是否是对的。"],"a":0,"e":"Ghép câu theo slide."},{"q":"Câu nào đúng?","o":["你是否同意这个计划？","你是否同意这个计划吗？","是否你同意这个计划？"],"a":0,"e":"Không thêm 吗; 是否 sau chủ ngữ."},{"q":"是否 tương đương với:","o":["是不是","是的","还是"],"a":0,"e":"是否 = 是不是 (văn viết)."},{"q":"有人认为有“夫妻相”的夫妻生活幸福，实际上，婚姻____幸福跟这个没有关系。","o":["是否","否则","是的"],"a":0,"e":"是否 + Adj làm chủ ngữ."},{"type":"order","tokens":["我","不知道","她","是否","能","读懂"]},{"type":"order","tokens":["请","查一下","是否","还有","票"]},{"q":"A: 对面新开了一家理发店，听说那儿的理发师____还不错。","o":["技术","交通","作者"],"a":0,"e":"Theo slide: 技术还不错."}],"p2":[{"q":"你怎么又想换工作了？这儿的收入不是挺高的吗？——____","o":["可是我受不了天天加班。","是你穿得太多了。","好的，我现在就收拾。"],"a":0,"e":"Theo slide."},{"q":"开一下窗吧，受不了了，太热了。——____","o":["是你穿得太多了，把外面那件衣服脱了吧。","可是我受不了天天加班。","好的，我现在就收拾。"],"a":0,"e":"Theo slide."},{"q":"真受不了了，你桌子上太乱了。——____","o":["好的，我现在就收拾，一定弄得整整齐齐的。","是你穿得太多了。","可是我受不了天天加班。"],"a":0,"e":"Theo slide."},{"q":"Câu nào đúng?","o":["我受不了了。","我不受了。","我没受了。"],"a":0,"e":"Dạng đúng: 受不了."},{"q":"“受不了”的意思是：","o":["不能忍受","不能接受礼物","忍不住笑"],"a":0,"e":"受不了 = 不能忍受."},{"q":"这么热的天气，你____吗？","o":["受得了","受不了了","不受了"],"a":0,"e":"Câu hỏi dùng 受得了."},{"type":"order","tokens":["天天","对着","电脑","看","眼睛","实在","受不了"]},{"type":"order","tokens":["我","真","受不了","你","了"]}],"p3":[{"q":"你先上网看看吧，多比较比较，____再做决定。","o":["然后","接着","于是"],"a":0,"e":"先……然后……"},{"q":"我说完了，你____说吧。","o":["接着","然后","并且"],"a":0,"e":"Tiếp tục nói → 接着."},{"q":"今天的课就到这儿，下节课____讲这个问题。","o":["接着","然后","不过"],"a":0,"e":"Tiếp tục nội dung → 接着."},{"q":"他已经学了一年汉语了，明年还要____学。","o":["接着","然后","终于"],"a":0,"e":"Nghĩa tiếp tục → chỉ dùng 接着."},{"q":"Câu nào SAI?","o":["他明年还要然后学。","他明年还要接着学。","咱们先吃饭，然后看电影。"],"a":0,"e":"然后 không mang nghĩa “tiếp tục”."},{"q":"进了商店，妻子先买了一件衬衫，____又买了一条裤子。 (chọn đáp án đầy đủ nhất)","o":["接着 / 然后 đều được","chỉ 接着","chỉ 然后"],"a":0,"e":"Hai việc nối tiếp → cả hai đều được."},{"type":"order","tokens":["咱们","先","去吃晚饭","然后","看电影"]},{"type":"order","tokens":["他","毕业后","工作了一年","接着","又","考上了","研究生"]}],"p4":[{"q":"买东西时，顾客当然会考虑它的质量和价格，____","o":["除此之外，服务质量也非常重要。","除此之外，还要经常用面膜。","除此之外，还可以交到很多朋友。"],"a":0,"e":"Theo slide."},{"q":"冬季要选择保湿的护肤品，____","o":["除此之外，还要经常用面膜。","除此之外，服务质量也非常重要。","除此之外，还可以交到很多朋友。"],"a":0,"e":"Theo slide."},{"q":"“除此以外”中的“此”指的是：","o":["前面所说的内容","后面的内容","这个地方"],"a":0,"e":"此 = điều vừa nói ở trước."},{"q":"打电话、发短信是常用的联系方法。____，手机还可以用来付款购物。","o":["除此以外","除了以外","此外以除"],"a":0,"e":"Thứ tự cố định: 除此以外."},{"q":"教育学生时，要根据学生的____选择不同的方法。","o":["特点","地点","缺点"],"a":0,"e":"特点 = đặc điểm."},{"q":"研讨会____在图书馆三楼会议室。","o":["地点","地址","重点"],"a":0,"e":"Nơi diễn ra hoạt động → 地点."},{"q":"我只对材料中的____简单说明一下。","o":["重点","优点","地点"],"a":0,"e":"重点 = trọng điểm."},{"q":"他的____是有礼貌、诚实，缺点是太马虎了。","o":["优点","特点","重点"],"a":0,"e":"优点 ↔ 缺点."},{"type":"order","tokens":["除此以外","你","还可以","用","手机","付款"]}],"p5":[{"q":"东西的质量和价格是有联系的，____","o":["人们习惯上把这种情况叫作“一分钱一分货”。","我们把“氵”叫作“三点水”。","我们把人数较少的民族叫作“少数民族”。"],"a":0,"e":"Theo slide."},{"q":"汉族以外的55个民族由于人数较少，____","o":["我们把人数较少的民族叫作“少数民族”。","人们习惯上把这种情况叫作“一分钱一分货”。","我们把“氵”叫作“三点水”。"],"a":0,"e":"Theo slide."},{"q":"像“海”“河”这些字左边的部分是一样的，____","o":["我们把“氵”叫作“三点水”。","我们把人数较少的民族叫作“少数民族”。","人们把它叫作“母亲河”。"],"a":0,"e":"Theo slide."},{"q":"Câu nào đúng?","o":["人们把黄河叫作“母亲河”。","人们叫作黄河“母亲河”。","人们把叫作黄河“母亲河”。"],"a":0,"e":"把 + A + 叫作 + B."},{"q":"中国人搬了新家后请亲戚朋友吃饭，人们把这个习惯叫作____。","o":["“暖房”","“地球村”","“红包”"],"a":0,"e":"Theo slide."},{"q":"为什么人们把地球叫作“地球村”？","o":["因为科学技术的发展让世界变得越来越小","因为地球上的村子越来越多","因为大家都住在农村"],"a":0,"e":"Theo Bài khóa 5."},{"type":"order","tokens":["人们","把","黄河","叫作","“母亲河”"]},{"type":"order","tokens":["我们","把","这个习惯","叫作","“暖房”"]}]},"textAns":{"p1":["王静推荐了《新十万个为什么》。","因为孙月的女儿总是有各种各样的“为什么”，问她飞机怎么起飞和降落，孙月不知道怎么回答。","书里介绍了地球、动物、植物、交通、科学技术、社会和文化等方面的科学知识；孙月担心女儿太小，不知道是否能读懂。","王静觉得这本书语言简单易懂，一定能增长孩子的科学知识。"],"p2":["现在的大学生一遇到不明白的问题，可以马上在网上查找答案，几秒钟就解决了。","70%的人遇到问题时，首先想到的就是上网找答案。","学生们的学习方式发生了很多变化，连生活方式也发生了很大改变，比如在网上写日记。","可以让朋友及时了解自己的生活，方便大家交流，还能节约用纸，保护环境；加了密码也比较安全。"],"p3":["她梦到自己在一座桥上走，突然开过来一辆车，很危险；接着梦见自己跳到车上，跟警察一起抓住了一个坏人。","不会。每个人都会做梦，只是有多有少，有的人醒后记不清楚了。","有人认为梦是上天要告诉人们将来会发生的事；也有人认为身体感觉到什么就容易梦到什么。到现在仍然没有一个科学的说法。"],"p4":["可以打电话、发短信、听音乐、看电影、阅读、玩儿游戏、付款购物等；迷路时用手机地图查一下地址，马上就能知道怎么去那个地点。","因为现在的手机更像一部可以拿在手中的电脑，作用越来越大，大大方便了人们的生活。"],"p5":["坐飞机去几千公里以外的国家只要几个小时；不用去邮局，发电子邮件一分钟就能收到；打开网站就能第一时间获得任何信息。","因为现代科学技术的发展让世界变得越来越小。"]},"bank":[{"p":1,"q":"飞机将于20分钟后____在北京首都国际机场。","o":["降落","降低","起飞"],"a":0,"e":"Máy bay hạ cánh → 降落."},{"p":1,"q":"这本书现在卖得非常____，很多书店都卖完了。","o":["火","安全","咸"],"a":0,"e":"卖得很火 = bán rất chạy."},{"p":1,"q":"他是这本小说的____。","o":["作者","作家","记者"],"a":0,"e":"作者 của một tác phẩm cụ thể."},{"p":1,"q":"这个小区离地铁站很近，____非常方便。","o":["交通","技术","信息"],"a":0,"e":"交通方便."},{"p":1,"q":"那儿的理发师____还不错。","o":["技术","作者","方式"],"a":0,"e":"Tay nghề → 技术."},{"p":1,"q":"我不知道她____能读懂。","o":["是否","是不是吗","否则"],"a":0,"e":"是否 + 能."},{"p":1,"q":"“降落”的反义词是：","o":["起飞","降低","到达"],"a":0,"e":"降落 ↔ 起飞."},{"p":1,"q":"Phân biệt: “价格降低了” — vì sao không dùng 降落?","o":["降落 chỉ dùng cho máy bay / vật rơi xuống","降落 là danh từ","降落 chỉ dùng trong khẩu ngữ"],"a":0,"e":"Giá cả, nhiệt độ → 降低."},{"p":1,"q":"孙月为什么不知道怎么回答女儿？","o":["女儿问飞机是怎么起飞和降落的","女儿问作者是谁","女儿想买书"],"a":0,"e":"Bài khóa 1."},{"p":1,"q":"《新十万个为什么》的语言怎么样？","o":["简单易懂","很难","很有特点"],"a":0,"e":"Bài khóa 1."},{"p":1,"q":"Câu nào dùng 作家 đúng hơn 作者?","o":["他的工作是作家。","这篇文章的作家是谁？","这本书的作家叫什么？"],"a":0,"e":"作家 = nghề nhà văn."},{"p":1,"q":"“技术”中“术”的读音是：","o":["shù","shú","zhù"],"a":0,"e":"技术 jìshù."},{"p":2,"q":"现在在网上查答案，几____钟就能解决问题。","o":["秒","分","点"],"a":0,"e":"几秒钟."},{"p":2,"q":"电脑和互联网的发展使学生们的学习____发生了很多变化。","o":["方式","地点","技术"],"a":0,"e":"学习方式."},{"p":2,"q":"天天对着电脑看，眼睛实在____。","o":["受不了","受得了","忍不住"],"a":0,"e":"Bài khóa 2."},{"p":2,"q":"越来越多的学生喜欢在网上写____。","o":["日记","信封","地址"],"a":0,"e":"写日记."},{"p":2,"q":"用生日做密码很不____。","o":["安全","危险","方便"],"a":0,"e":"Slide: 这样做很不安全."},{"p":2,"q":"可以给网上的日记加____。","o":["密码","信息","地址"],"a":0,"e":"加密码."},{"p":2,"q":"只有得到了____，别人才能看到。","o":["允许","同意的","安全"],"a":0,"e":"得到允许."},{"p":2,"q":"这个博物馆不____游客照相。","o":["允许","受不了","接着"],"a":0,"e":"不允许 + V."},{"p":2,"q":"据调查，多少人遇到问题时首先想到上网找答案？","o":["70%","17%","7%"],"a":0,"e":"Bài khóa 2."},{"p":2,"q":"李老师担心网上日记有什么问题？","o":["不安全","太贵","太慢"],"a":0,"e":"多不安全啊！"},{"p":2,"q":"“方式”和“方法”：“学习____” chỉ cách thức, kiểu học chung.","o":["方式","地点","技术"],"a":0,"e":"学习方式 (bài khóa 2)."},{"p":2,"q":"Từ nào là từ ngoài đại cương trong bài?","o":["方式","安全","日记"],"a":0,"e":"方式、抓 là từ ngoài đại cương."},{"p":3,"q":"北京有一____山，叫香山。","o":["座","条","个"],"a":0,"e":"Lượng từ cho núi: 座."},{"p":3,"q":"我梦到自己正在一座____上走。","o":["桥","楼","山"],"a":0,"e":"Bài khóa 3."},{"p":3,"q":"喝完酒开车是极其____的。","o":["危险","安全","咸"],"a":0,"e":"Slide luyện tập."},{"p":3,"q":"鸡蛋汤稍微有点儿____，下次少放点儿盐。","o":["咸","甜","辣"],"a":0,"e":"Nhiều muối → 咸."},{"p":3,"q":"我晚饭吃得太咸，晚上梦见自己到处找商店买____。","o":["矿泉水","咖啡","面包"],"a":0,"e":"Bài khóa 3."},{"p":3,"q":"王静梦见自己跟____一起抓住了一个坏人。","o":["警察","司机","作者"],"a":0,"e":"Bài khóa 3."},{"p":3,"q":"机会来了，一定要____住。","o":["抓","举","收"],"a":0,"e":"抓住机会."},{"p":3,"q":"孙月为什么觉得自己从来没做过梦？","o":["因为她醒后忘记了","因为她不睡觉","因为她不相信梦"],"a":0,"e":"只不过是忘记了."},{"p":3,"q":"王静认为人为什么会梦到某些事情？","o":["身体感觉到什么，就容易梦到什么","上天要告诉人们将来的事","白天想得太多"],"a":0,"e":"Bài khóa 3."},{"p":3,"q":"“座”可以用在哪个名词前？","o":["桥","人","书"],"a":0,"e":"座 + 山/桥/楼."},{"p":3,"q":"“危险”的反义词是：","o":["安全","奇怪","方便"],"a":0,"e":"危险 ↔ 安全."},{"p":3,"q":"这本书你看完了我____看吧。","o":["接着","然后","除此以外"],"a":0,"e":"Tiếp tục cùng việc → 接着."},{"p":4,"q":"现在很多人用手机____购物。","o":["付款","迷路","举"],"a":0,"e":"付款购物."},{"p":4,"q":"____一个例子，迷路时可以用手机地图。","o":["举","抓","收"],"a":0,"e":"举例子."},{"p":4,"q":"我怎么觉得咱俩好像____了？","o":["迷路","付款","降落"],"a":0,"e":"Slide luyện tập."},{"p":4,"q":"请把你家的____发给我，我给你寄礼物。","o":["地址","地点","重点"],"a":0,"e":"Gửi đồ đến nhà → 地址."},{"p":4,"q":"会议____改到首都饭店了。","o":["地点","地址","特点"],"a":0,"e":"Nơi tổ chức → 地点."},{"p":4,"q":"“地址”和“地点”：nơi diễn ra cuộc họp dùng:","o":["地点","地址","两个都可以"],"a":0,"e":"地点 = nơi diễn ra hoạt động."},{"p":4,"q":"现在手机更像是一部可以拿在手中的____。","o":["电脑","地图","信封"],"a":0,"e":"Bài khóa 4."},{"p":4,"q":"为什么说现代人越来越离不开手机？","o":["手机作用越来越大，大大方便了生活","手机价格越来越高","手机只能打电话"],"a":0,"e":"Bài khóa 4."},{"p":4,"q":"“举手”的意思是：","o":["giơ tay","nắm tay","vẫy tay"],"a":0,"e":"举 = giơ."},{"p":4,"q":"“迷路”是离合词，下面哪个说法对？","o":["我迷了路。","我迷路了北京。","我迷路路了。"],"a":0,"e":"迷了路."},{"p":4,"q":"京剧很有____。","o":["特点","缺点","地点"],"a":0,"e":"很有特点."},{"p":4,"q":"复习要注意方法，复习____内容应该来得及。","o":["重点","优点","地点"],"a":0,"e":"Slide 点."},{"p":4,"q":"“重点”的“重”读：","o":["zhòng","chóng","zhǒng"],"a":0,"e":"重点 zhòngdiǎn."},{"p":5,"q":"21____，我们的生活发生了巨大变化。","o":["世纪","时间","年代"],"a":0,"e":"二十一世纪."},{"p":5,"q":"现在连____都不用去，发个电子邮件就行。","o":["邮局","银行","网站"],"a":0,"e":"Bài khóa 5."},{"p":5,"q":"发电子邮件比写____用的时间都短。","o":["信封","日记","地址"],"a":0,"e":"Bài khóa 5."},{"p":5,"q":"用不了一分钟，远处的朋友就能____到。","o":["收","抓","举"],"a":0,"e":"收到."},{"p":5,"q":"现在只要打开____，任何信息都可以在第一时间获得。","o":["网站","邮局","信封"],"a":0,"e":"Bài khóa 5."},{"p":5,"q":"网上的____不一定都是对的。","o":["信息","信封","密码"],"a":0,"e":"信息 = thông tin."},{"p":5,"q":"“收到邮件”的反义说法是：","o":["发邮件","写邮件","看邮件"],"a":0,"e":"收 ↔ 发."},{"p":5,"q":"以前坐船去几千公里以外的国家需要多长时间？","o":["几个月","几个小时","几天"],"a":0,"e":"Bài khóa 5."},{"p":5,"q":"现在人们都把地球叫作：","o":["“地球村”","“母亲河”","“暖房”"],"a":0,"e":"Bài khóa 5."},{"p":5,"q":"“信息”和“消息”：“好____” (tin vui) dùng:","o":["消息","信息","信封"],"a":0,"e":"好消息."},{"p":0,"q":"有些人直接拿自己的生日做银行卡的密码，其实这样做很不____。","o":["安全","危险","咸"],"a":0,"e":"Slide luyện tập cuối bài."},{"p":0,"q":"Chữ 点 trong 特点、优点、缺点 mang nghĩa:","o":["điểm, mặt (của sự vật)","một chút","giờ (đồng hồ)"],"a":0,"e":"点 cuối từ = điểm, phương diện."},{"p":0,"q":"Từ nào KHÔNG có chữ 点 mang nghĩa “điểm, mặt”?","o":["一点儿","缺点","地点"],"a":0,"e":"一点儿 = một chút."},{"p":0,"q":"“受不了”的肯定形式是：","o":["受得了","受了","能受"],"a":0,"e":"受得了."},{"p":0,"q":"Cấu trúc nào nói tên gọi?","o":["把……叫作……","除此以外","是否"],"a":0,"e":"把 A 叫作 B."}],"orderSeg":[["上次女儿问我飞机是怎么起飞和降落的，","真不知道该怎么回答她，","她现在总是有各种各样的“为什么”。"],["有一本书叫《新十万个为什么》，","现在卖得非常火，","相信你女儿一定喜欢读。"],["现在的大学生一遇到不明白的问题，","可以马上在网上查找答案，","几秒钟就把问题解决了。"],["这个办法不错，","既能方便大家的交流，","还能节约用纸，保护环境。"],["可以给网上的日记加密码，","那样只有得到了允许，","别人才能看到。"],["我梦到自己正在一座桥上走，","突然开过来一辆车，","接着又梦见我跳到车上。"],["有的人睡醒之后还记得梦里的事情，","有的人却记不清楚了，","你只不过是忘记了。"],["很多人都试着对梦进行解释，","有些人甚至专门写过这方面的书，","可惜到现在仍然没有一个科学的说法。"],["打电话、发短信已经成了普遍的联系方法。","除此以外，你还可以用它来听音乐、付款购物等，","这大大方便了人们的生活。"],["迷路时，","只要用手机地图查一下地址，","马上就能知道怎么去那个地点。"],["原来寄信需要好几天，","现在连邮局都不用去，","只要在家里发个电子邮件就行了。"],["现代科学技术的发展让世界变得越来越小，","所以现在人们都","把地球叫作“地球村”。"]],"orderWord":[["我","不知道","她","是否","能","读懂"],["飞机","将于","二十分钟后","降落"],["眼睛","实在","受不了"],["这里","不允许","游客","照相"],["这本书","你看完了","我","接着","看"],["北京","有","一座","山","叫","香山"],["请","把","地址","发给","我"],["人们","把","地球","叫作","“地球村”"],["我们","把","“氵”","叫作","“三点水”"],["会议","地点","改到","首都饭店","了"]]};
+const PARTS = ['p1','p2','p3','p4','p5'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hzWrap = s => esc(s).replace(/([㐀-鿿　-〿＀-￯“”…]+)/g,'<span class="hz">$1</span>');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get(k, d){ try { const v = localStorage.getItem('b'+DATA.meta.num+'-'+k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+                set(k, v){ try { localStorage.setItem('b'+DATA.meta.num+'-'+k, JSON.stringify(v)); } catch(e){} } };
+
+// ---------- words index ----------
+const ALL = [];
+PARTS.forEach((p, pi) => DATA[p].words.forEach((w, wi) => ALL.push(Object.assign({}, w, { part: p, pn: pi + 1, idx: wi, m: DATA.short[w.hz] || '' }))));
+
+// ---------- speech ----------
+let zhVoice = null;
+const canSpeak = 'speechSynthesis' in window;
+function pickVoice(){ try { const vs = speechSynthesis.getVoices(); zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null; } catch(e){} }
+if (canSpeak) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e){} }
+function say(t){ if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = .85; if (zhVoice) u.voice = zhVoice; speechSynthesis.speak(u); } catch(e){} }
+const spk = (t, sm) => canSpeak ? `<button class="speak${sm?' sm':''}" data-say="${esc(t)}" aria-label="Nghe phát âm">▶</button>` : '';
+
+// ---------- similarity ----------
+const norm = s => s.replace(/[\s，。！？、；：“”‘’"'（）()《》…—,.!?;:]/g,'');
+function sim(a, b){
+  a = norm(a); b = norm(b); if (!a.length || !b.length) return 0;
+  const dp = Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) { let prev = 0; for (let j = 1; j <= b.length; j++) { const t = dp[j]; dp[j] = a[i-1] === b[j-1] ? prev + 1 : Math.max(dp[j], dp[j-1]); prev = t; } }
+  return 2 * dp[b.length] / (a.length + b.length);
+}
+function trBox(vn, zh, id){
+  return `<div class="tr" data-zh="${esc(zh)}">
+    <div class="vn">${hzWrap(vn)}</div>
+    <textarea id="${id}" placeholder="Nhập câu tiếng Trung của em…" aria-label="Câu dịch"></textarea>
+    <div class="act"><button class="btn pri" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button><button class="btn ghost" data-act="clear">Làm lại</button></div>
+    <div class="fbslot"></div></div>`;
+}
+function handleTr(btn){
+  const box = btn.closest('.tr'), zh = box.dataset.zh, ta = box.querySelector('textarea'), slot = box.querySelector('.fbslot'), act = btn.dataset.act;
+  if (act === 'clear') { ta.value = ''; slot.innerHTML = ''; return; }
+  if (act === 'show') { slot.innerHTML = `<div class="fb mid">Đáp án gợi ý:<span class="ans">${esc(zh)}</span></div>`; return; }
+  if (!ta.value.trim()) { slot.innerHTML = `<div class="fb bad">Em hãy viết câu dịch vào khung trước khi kiểm tra.</div>`; return; }
+  const r = sim(ta.value, zh), pct = Math.round(r * 100);
+  const cls = r >= .9 ? 'good' : r >= .6 ? 'mid' : 'bad';
+  const msg = r >= .9 ? 'Rất tốt! Câu của em gần như trùng với đáp án.' : r >= .6 ? 'Gần đúng. So sánh với đáp án để sửa từ hoặc trật tự câu.' : 'Còn khác nhiều so với đáp án. Xem lại cấu trúc và từ vựng trọng tâm.';
+  slot.innerHTML = `<div class="fb ${cls}">${msg} (độ khớp ${pct}%) — có thể có nhiều cách dịch đúng, giáo viên chấm lại nếu cần.<span class="ans">${esc(zh)}</span></div>`;
+}
+
+// ---------- MC / order exercise renderer ----------
+let exSeq = 0;
+function mcHTML(x, opts = {}){
+  const id = 'x' + (exSeq++);
+  if (x.type === 'order') {
+    const toks = shuffle(x.tokens.map((t, i) => ({ t, i })));
+    return `<div class="qcard ord" id="${id}" data-ans="${esc(JSON.stringify(x.tokens))}">
+      <div class="q">${opts.num ? opts.num + '. ' : ''}Sắp xếp thành câu đúng:</div>
+      <div class="tokens target"></div>
+      <div class="tokens pool">${toks.map(o => `<button class="tok">${esc(o.t)}</button>`).join('')}</div>
+      <div class="act" style="display:flex;gap:8px"><button class="btn pri" data-ord="check">Kiểm tra</button><button class="btn ghost" data-ord="reset">Làm lại</button></div>
+      <div class="expl" hidden></div></div>`;
+  }
+  const order = shuffle(x.o.map((t, i) => ({ t, i })));
+  const isHz = x.o.every(o => /[㐀-鿿]/.test(o) && !/[a-zà-ỹ]/i.test(o));
+  return `<div class="qcard mc" id="${id}" data-a="${x.a}">
+    <div class="q">${opts.num ? opts.num + '. ' : ''}${hzWrap(x.q)}</div>
+    <div class="opts">${order.map(o => `<button class="opt${isHz ? ' hzo' : ''}" data-i="${o.i}">${hzWrap(o.t)}</button>`).join('')}</div>
+    <div class="expl" hidden>${hzWrap(x.e || '')}</div></div>`;
+}
+function onMC(btn){
+  const card = btn.closest('.qcard'); if (card.dataset.done) return;
+  card.dataset.done = 1; const a = +card.dataset.a, i = +btn.dataset.i, ok = a === i;
+  card.querySelectorAll('.opt').forEach(b => { if (+b.dataset.i === a) b.classList.add('right'); });
+  if (!ok) btn.classList.add('wrong');
+  const ex = card.querySelector('.expl'); ex.hidden = false;
+  ex.innerHTML = (ok ? '✓ Đúng. ' : '✗ Chưa đúng. ') + ex.innerHTML;
+  card.dispatchEvent(new CustomEvent('answered', { bubbles: true, detail: { ok } }));
+}
+function onTok(btn){
+  const card = btn.closest('.qcard'); if (card.dataset.done) return;
+  const tgt = card.querySelector('.target'), pool = card.querySelector('.pool');
+  (btn.parentElement === pool ? tgt : pool).appendChild(btn);
+}
+function onOrd(btn){
+  const card = btn.closest('.qcard'), ex = card.querySelector('.expl'), ans = JSON.parse(card.dataset.ans);
+  if (btn.dataset.ord === 'reset') { if (card.dataset.done) return; card.querySelectorAll('.target .tok').forEach(t => card.querySelector('.pool').appendChild(t)); ex.hidden = true; return; }
+  if (card.dataset.done) return;
+  const got = [...card.querySelectorAll('.target .tok')].map(t => t.textContent);
+  if (got.length < ans.length) { ex.hidden = false; ex.textContent = 'Em hãy dùng hết các mảnh trước khi kiểm tra.'; return; }
+  const ok = got.join('') === ans.join('');
+  card.dataset.done = 1; ex.hidden = false;
+  ex.innerHTML = (ok ? '✓ Đúng. ' : '✗ Chưa đúng. Đáp án: ') + `<span class="hz" style="color:var(--ink)">${esc(ans.join(''))}</span>` + (card.dataset.e ? ' ' + card.dataset.e : '');
+  card.dispatchEvent(new CustomEvent('answered', { bubbles: true, detail: { ok } }));
+}
+
+// ---------- routing ----------
+const state = { mode: 'teach', part: 'overview', tab: 'vocab', word: 0, game: 'flash', filter: 'all' };
+function parseHash(){
+  const h = (location.hash || '').replace('#', '');
+  const m = h.split('-');
+  if (m[0] === 'review') { state.mode = 'review'; if (m[1]) state.game = m[1]; }
+  else if (m[0] === 'teach') { state.mode = 'teach'; state.part = m[1] || 'overview'; state.tab = m[2] || 'vocab'; state.word = m[3] ? (+m[3] || 0) : 0; }
+}
+function go(h){ if (location.hash !== '#' + h) location.hash = h; else render(); }
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+
+let collapsed = store.get('side', false);
+function foldBtn(){ return `<button class="fold" data-fold="1" title="${collapsed ? 'Mở cột' : 'Thu gọn cột'}"><span class="n">${collapsed ? '»' : '«'}</span><span class="t">Thu gọn cột</span></button>`; }
+function applySide(){ document.querySelector('.shell').classList.toggle('collapsed', collapsed); }
+function toggleSide(){ collapsed = !collapsed; store.set('side', collapsed); applySide(); renderSide(); }
+function renderSide(){
+  const s = $('#side');
+  if (state.mode === 'teach') {
+    s.innerHTML = foldBtn() + `<div class="lbl">Bài học</div>
+      <button class="${state.part === 'overview' ? 'on' : ''}" data-go="teach-overview"><span class="n">总</span><span class="t">Tổng quan bài học</span></button>
+      <div class="lbl">Các phần</div>` +
+      PARTS.map((p, i) => `<button class="${state.part === p ? 'on' : ''}" data-go="teach-${p}-vocab"><span class="n">${['一','二','三','四','五'][i]}</span><span class="t">Phần ${i + 1} · ${esc(DATA[p].text.title.replace(/^Bài khóa \d: /, ''))}</span></button>`).join('');
+  } else {
+    s.innerHTML = foldBtn() + `<div class="lbl">Ôn tập theo phần</div>` +
+      [['all','全','Cả bài (' + ALL.length + ' từ)']].concat(PARTS.map((p, i) => [p, ['一','二','三','四','五'][i], 'Phần ' + (i + 1) + ' · ' + DATA[p].words.map(w => w.hz).join('、')]))
+      .map(([k, n, t]) => `<button class="${state.filter === k ? 'on' : ''}" data-filter="${k}"><span class="n">${n}</span><span class="t">${esc(t)}</span></button>`).join('');
+  }
+}
+function render(keep){
+  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === state.mode));
+  renderSide();
+  const m = $('#main');
+  if (state.mode === 'teach') m.innerHTML = state.part === 'overview' ? overviewHTML() : teachHTML();
+  else m.innerHTML = reviewHTML();
+  if (state.mode === 'review') startGame();
+  if (keep) return;
+  if (state.mode === 'review' && render.did) { const st = $('#stage'); if (st) st.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  else window.scrollTo({ top: 0 });
+  render.did = 1;
+}
+
+// ---------- overview ----------
+function overviewHTML(){
+  const stars = ALL.filter(w => w.star).map(w => w.hz).join('、');
+  const M = DATA.meta;
+  return `<div class="eyebrow">Tổng quan</div><h1 class="hz">${esc(M.zh)}</h1>
+  <p class="lead">Giáo án từ vựng, ngữ pháp và bài khóa · ${esc(M.vn)}</p>
+  <div class="ov-grid">
+    <div class="panel"><h3>Chủ đề</h3><ul class="clean">${M.topic.map(t => `<li>${hzWrap(t)}</li>`).join('')}</ul></div>
+    <div class="panel"><h3>Ngữ pháp</h3><ul class="clean">${M.gram.map(t => `<li>${hzWrap(t)}</li>`).join('')}</ul></div>
+    <div class="panel"><h3>Từ vựng</h3><p style="margin:.3rem 0">${hzWrap(M.vocabNote)}</p><p style="margin:.3rem 0"><span class="star">★</span> Từ trọng điểm: <span class="hz">${stars}</span></p><p class="note">${hzWrap(M.zNote)}</p></div>
+  </div>
+  <h2 style="margin:26px 0 10px">Bố cục bài học</h2>
+  <div class="tbl"><table><thead><tr><th>Phần</th><th>Từ vựng</th><th>Ngữ pháp</th><th>Bài khóa</th></tr></thead><tbody>
+  ${PARTS.map((p, i) => `<tr><td><button class="btn ghost" data-go="teach-${p}-vocab">Phần ${i + 1}</button></td><td class="hzc">${DATA[p].words.map(w => w.hz).join('、')}</td><td>${hzWrap(DATA[p].grammar.title.replace('Ngữ pháp: ', ''))}</td><td>${hzWrap(DATA[p].text.title.replace(/^Bài khóa \d: /, ''))}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2 style="margin:26px 0 10px">Cách dùng trang</h2>
+  <div class="panel"><ul class="clean">
+    <li><b>Dạy học:</b> chọn phần ở cột trái, rồi chọn Từ vựng → Ngữ pháp → Bài khóa (đúng thứ tự slide). Dùng nút A+ để phóng to chữ khi trình chiếu; phím ← → để chuyển từ.</li>
+    <li>Mỗi từ có: loại từ và nghĩa, cấu trúc, collocation, ví dụ, lưu ý & phân biệt và 2 câu luyện dịch Việt → Trung có khung điền đáp án.</li>
+    <li><b>Ôn tập & Bài tập:</b> 9 dạng bài (flashcard, trắc nghiệm ${DATA.bank.length} câu, điền từ, ghép đôi, sắp xếp câu, nghe chọn từ, đấu nhanh, luyện dịch, bài tập ngữ pháp). Lọc theo phần ở cột trái.</li>
+    <li>Nút ▶ đọc to chữ Hán bằng giọng đọc của trình duyệt (nếu thiết bị có giọng tiếng Trung).</li>
+  </ul></div>`;
+}
+
+// ---------- teach ----------
+function teachHTML(){
+  const P = DATA[state.part], pi = PARTS.indexOf(state.part) + 1;
+  const tabs = [['vocab', `Từ vựng (${P.words.length})`], ['grammar', 'Ngữ pháp'], ['text', 'Bài khóa']].concat(P.zhong ? [['zhong', DATA.meta.ztab]] : []);
+  let body = '';
+  if (state.tab === 'vocab') body = vocabHTML(P);
+  else if (state.tab === 'grammar') body = grammarHTML(P);
+  else if (state.tab === 'text') body = textHTML(P);
+  else if (state.tab === 'zhong') body = zhongHTML(P.zhong);
+  return `<div class="eyebrow">Phần ${pi}</div><h1>${hzWrap(P.title.replace(/^Phần \d · /, ''))}</h1>
+  <div class="tabs" style="margin-top:14px">${tabs.map(([k, t]) => `<button class="${state.tab === k ? 'on' : ''}" data-go="teach-${state.part}-${k}">${t}</button>`).join('')}</div>${body}`;
+}
+function vocabHTML(P){
+  const ws = P.words; const i = Math.min(state.word, ws.length - 1); const w = ws[i];
+  const gi = ALL.findIndex(x => x.hz === w.hz) + 1;
+  const NW = ALL.length;
+  return `<div class="chips">${ws.map((x, k) => `<button class="chip${k === i ? ' on' : ''}" data-go="teach-${state.part}-vocab-${k}">${x.star ? '<span class="star">★</span>' : ''}<span class="hz">${esc(x.hz)}</span><small>${esc(x.py)}</small></button>`).join('')}</div>
+  ${P.names ? `<p class="note" style="margin:-6px 0 14px">Tên riêng trong bài khóa: ${P.names.map(n => `<span class="hz" style="color:var(--ink)">${esc(n[0])}</span> ${esc(n[1])} — ${esc(n[2])}`).join(' · ')}</p>` : ''}
+  <article class="panel">
+    <div class="word-head">
+      <div class="big">${esc(w.hz)}</div>
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="py">${esc(w.py)}</span>${spk(w.hz)}${w.star ? '<span class="tag">★ Trọng điểm</span>' : ''}${w.note ? '<span class="tag out">Ngoài đại cương</span>' : ''}</div>
+        <div class="mean">Từ ${gi}/${NW} · ${esc(DATA.short[w.hz] || '')}</div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="k">Loại từ &amp; nghĩa</div><div>${hzWrap(w.pos)}</div>
+      <div class="k">Cấu trúc thường gặp</div><div><ul class="clean">${w.cau.map(c => `<li>${hzWrap(c)}</li>`).join('')}</ul></div>
+      <div class="k">Collocation</div><div class="coll">${w.cum.map(c => `<span>${hzWrap(c)}</span>`).join('')}</div>
+      <div class="k">Ví dụ</div><div>${w.vd.map((v, k) => `<div class="ex"><span class="num">${k + 1}.</span><span class="hz" style="flex:1">${esc(v).replace(new RegExp(esc(w.hz).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'), m => `<span class="hl">${m}</span>`)}</span>${spk(v, 1)}</div>`).join('')}</div>
+      <div class="k">Lưu ý &amp; phân biệt</div><div><ul class="clean">${w.luuy.map(c => `<li>${hzWrap(c)}</li>`).join('')}</ul></div>
+      <div class="k">Luyện dịch Việt → Trung</div><div>${w.dich.map((d, k) => trBox(`${k + 1}. ${d[0]}`, d[1], `tr-${state.part}-${i}-${k}`)).join('')}</div>
+    </div>
+  </article>
+  <div class="nav-pn">
+    <button class="btn" data-go="teach-${state.part}-vocab-${i - 1}" ${i === 0 ? 'disabled' : ''}>← Từ trước</button>
+    ${i === ws.length - 1 ? `<button class="btn pri" data-go="teach-${state.part}-grammar">Sang Ngữ pháp →</button>` : `<button class="btn pri" data-go="teach-${state.part}-vocab-${i + 1}">Từ tiếp theo →</button>`}
+  </div>`;
+}
+function grammarHTML(P){
+  const g = P.grammar; const ex = DATA.gex[state.part] || [];
+  const T = t => `<div class="tbl"><table><thead><tr>${t.head.map(h => `<th>${hzWrap(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${hzWrap(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="stack">
+  <article class="panel"><h2>${hzWrap(g.title.replace('Ngữ pháp: ', ''))}</h2>
+    <div class="rows" style="margin-top:10px">
+      <div class="k">Ý nghĩa</div><div>${hzWrap(g.nghia)}</div>
+      <div class="k">Tóm tắt cấu trúc</div><div><ul class="clean">${g.cau.map(c => `<li>${hzWrap(c)}</li>`).join('')}</ul></div>
+      <div class="k">Cách dùng</div><div><ul class="clean">${g.cach.map(c => `<li>${hzWrap(c)}</li>`).join('')}</ul></div>
+      <div class="k">Ví dụ</div><div>${g.vd.map((v, k) => `<div class="ex"><span class="num">${k + 1}.</span><span class="hz" style="flex:1">${esc(v)}</span>${spk(v, 1)}</div>`).join('')}</div>
+      <div class="k">Lỗi thường gặp</div><div><ul class="clean">${g.loi.map(c => `<li>${hzWrap(c)}</li>`).join('')}</ul></div>
+      <div class="k">Luyện dịch Việt → Trung</div><div>${g.dich.map((d, k) => trBox(`${k + 1}. ${d[0]}`, d[1], `trg-${state.part}-${k}`)).join('')}</div>
+    </div></article>
+  <article class="panel"><h2>Từng cấu trúc: cách dùng cụ thể &amp; áp dụng ngay</h2><p class="note" style="margin:4px 0 14px">Học xong mỗi cấu trúc, học sinh làm ngay bài “Áp dụng” bên dưới thẻ.</p>
+    <div class="stack">${(DATA.gs[state.part] || []).map((c, k) => `<div class="scard"><div class="sh"><span class="no">${['①','②','③','④','⑤','⑥'][k]}</span><span class="f">${hzWrap(c.f)}</span></div><div class="sb">
+      <div class="use"><b>Cách dùng:</b> ${hzWrap(c.use)}</div>
+      <div>${c.ex.map((v, j) => `<div class="ex"><span class="num">${j + 1}.</span><span class="hz" style="flex:1">${esc(v)}</span>${spk(v, 1)}</div>`).join('')}</div>
+      <div class="apply"><div class="lab">Áp dụng ngay</div>${c.t.map((x, j) => mcHTML(x, { num: j + 1 })).join('')}</div>
+    </div></div>`).join('')}</div></article>
+  ${g.table ? `<article class="panel"><h3>${hzWrap(g.table.title)}</h3>${T(g.table)}</article>` : ''}
+  ${g.practice ? `<article class="panel"><h3>${hzWrap(g.practice.title)}</h3><p class="note">Bấm vào ô đáp án để hiện (dùng khi chữa bài trên lớp).</p>${T({ head: g.practice.head, rows: g.practice.rows.map(r => r.map((c, i) => i === 0 ? c : `[[${c}]]`)) }).replace(/\[\[(.*?)\]\]/g, '<span class="hidden-ans">$1</span>')}</article>` : ''}
+  <article class="panel"><h3>Bài tập tổng hợp (${ex.length} câu)</h3><p class="note">Chọn đáp án hoặc bấm từng mảnh để sắp xếp câu.</p>
+    <div class="stack" style="margin-top:10px">${ex.map((x, k) => mcHTML(x, { num: k + 1 })).join('')}</div></article>
+  <div class="nav-pn"><button class="btn" data-go="teach-${state.part}-vocab">← Từ vựng</button><button class="btn pri" data-go="teach-${state.part}-text">Sang Bài khóa →</button></div>
+  </div>`;
+}
+const textView = { py: store.get('py', true), vn: store.get('vn', true) };
+function textHTML(P){
+  const t = P.text, ans = DATA.textAns[state.part] || [];
+  const pi = PARTS.indexOf(state.part);
+  const next = P.zhong ? `<button class="btn pri" data-go="teach-${state.part}-zhong">Sang ${DATA.meta.ztab} →</button>` : pi < 4 ? `<button class="btn pri" data-go="teach-${PARTS[pi + 1]}-vocab">Sang Phần ${pi + 2} →</button>` : `<button class="btn pri" data-go="review-quiz">Sang Ôn tập →</button>`;
+  return `<div class="stack">
+  <article class="panel"><div class="eyebrow">Câu hỏi trước khi nghe (theo slide)</div>
+    <ol style="margin:.5rem 0 0;padding-left:1.2em">${t.q.map((q, k) => `<li style="margin-bottom:8px"><span class="hz" style="font-size:1.1rem">${esc(q[0])}</span><br><span class="note">${esc(q[1])}</span><br><span class="note">Gợi ý trả lời: </span><span class="hz hidden-ans">${esc(ans[k] || '')}</span></li>`).join('')}</ol></article>
+  <article class="panel"><h2 class="hz">${esc(t.title.replace(/^Bài khóa \d: /, ''))}</h2><p class="note" style="margin-top:4px">${esc(t.sub)}</p>
+    <div class="toggles" style="margin-top:12px">
+      <button class="tg${textView.py ? ' on' : ''}" data-tv="py">Pinyin</button>
+      <button class="tg${textView.vn ? ' on' : ''}" data-tv="vn">Dịch nghĩa</button>
+      ${canSpeak ? `<button class="tg" data-sayall="1">▶ Đọc cả bài</button>` : ''}
+    </div>
+    ${t.lines.map(l => `<div class="line"><div class="sp">${l[0] ? esc(l[0]) + '：' : ''}</div><div><div class="zh">${markWords(l[1], P)}</div>${textView.py ? `<div class="pyl">${esc(l[2])}</div>` : ''}${textView.vn ? `<div class="vnl">${esc(l[3])}</div>` : ''}</div><div>${spk(l[1], 1)}</div></div>`).join('')}
+    <p class="note" style="margin-top:10px">Chữ tô đậm là từ mới của phần này.</p>
+  </article>
+  <div class="nav-pn"><button class="btn" data-go="teach-${state.part}-grammar">← Ngữ pháp</button>${next}</div></div>`;
+}
+function markWords(s, P){
+  let out = esc(s);
+  P.words.map(w => w.hz).sort((a, b) => b.length - a.length).forEach(h => { out = out.split(h).join(`\u0001${h}\u0002`); });
+  return out.replace(/\u0001/g, '<span class="hl">').replace(/\u0002/g, '</span>');
+}
+function zhongHTML(z){
+  return `<div class="stack"><article class="panel"><h2>${hzWrap(z.title)}</h2><p style="margin-top:8px">${hzWrap(z.intro)}</p>
+    <div class="tbl"><table><thead><tr>${z.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${z.rows.map(r => `<tr><td class="hzc">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="hzc">${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></article>
+  <article class="panel"><h3>${hzWrap(z.ptitle)}</h3><div class="stack" style="margin-top:10px">
+    ${z.practice.map((p, k) => mcHTML({ q: p[0], o: z.opts, a: z.opts.indexOf(p[1]), e: 'Đáp án: ' + p[1] }, { num: k + 1 })).join('')}</div></article>
+  <div class="nav-pn"><button class="btn" data-go="teach-${state.part}-text">← Bài khóa ${PARTS.indexOf(state.part) + 1}</button>${PARTS.indexOf(state.part) < 4 ? `<button class="btn pri" data-go="teach-${PARTS[PARTS.indexOf(state.part) + 1]}-vocab">Sang Phần ${PARTS.indexOf(state.part) + 2} →</button>` : `<button class="btn pri" data-go="review-quiz">Sang Ôn tập →</button>`}</div></div>`;
+}
+
+// ---------- review ----------
+const GAMES = [
+  ['flash', '卡', 'Flashcard', 'Lật thẻ ôn nghĩa, pinyin, collocation'],
+  ['quiz', '选', 'Trắc nghiệm', `Kho ${DATA.bank.length} câu: từ vựng, phân biệt từ, ngữ pháp, bài khóa`],
+  ['cloze', '填', 'Điền từ', 'Chọn từ đúng điền vào câu (dạng HSK 选词填空)'],
+  ['match', '配', 'Ghép đôi', 'Lật ô ghép chữ Hán với nghĩa'],
+  ['order', '排', 'Sắp xếp câu', 'Sắp xếp vế câu / từ thành câu (dạng HSK 排列顺序)'],
+  ['listen', '听', 'Nghe chọn từ', 'Nghe phát âm, chọn chữ Hán đúng'],
+  ['speed', '快', 'Đấu nhanh 60 giây', 'Chữ và nghĩa có khớp không? Đúng/Sai thật nhanh'],
+  ['trans', '译', 'Luyện dịch', 'Dịch câu Việt → Trung, so với đáp án'],
+  ['gram', '法', 'Bài tập ngữ pháp', DATA.meta.gramGame]
+];
+function pool(){ return state.filter === 'all' ? ALL : ALL.filter(w => w.part === state.filter); }
+function filterLabel(){ return state.filter === 'all' ? 'Cả bài' : 'Phần ' + (PARTS.indexOf(state.filter) + 1); }
+function reviewHTML(){
+  return `<div class="eyebrow">Ôn tập &amp; Bài tập · ${filterLabel()}</div><h1>Chọn một dạng bài</h1>
+  <p class="lead">Lọc phạm vi ôn tập theo phần ở cột bên trái (trên điện thoại: hàng nút phía trên).</p>
+  <div class="games">${GAMES.map(g => `<button class="game${state.game === g[0] ? ' on' : ''}" data-go="review-${g[0]}"><span class="gi">${g[1]}</span><b>${g[2]}</b><small>${esc(g[3])}</small></button>`).join('')}</div>
+  <section class="panel" id="stage"></section>`;
+}
+function startGame(){ ({ flash, quiz, cloze, match, order, listen, speed, trans, gram }[state.game] || flash)(); }
+const stage = () => $('#stage');
+function scoreBar(done, total, right, extra = ''){ return `<div class="score"><span>Câu <b>${done}</b>/${total}</span><span>Đúng <b>${right}</b></span><div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>${extra}</div>`; }
+function finish(right, total, key, again){
+  const pct = Math.round(right / total * 100), best = store.get('best-' + key + '-' + state.filter, 0);
+  if (pct > best) store.set('best-' + key + '-' + state.filter, pct);
+  stage().innerHTML = `<div style="text-align:center;padding:24px"><div class="big hz" style="color:var(--seal)">${pct >= 80 ? '优' : pct >= 50 ? '良' : '加油'}</div><h2 style="margin-top:10px">Em đúng ${right}/${total} câu (${pct}%)</h2><p class="note">Kỷ lục trên máy này: ${Math.max(pct, best)}%</p><button class="btn pri" id="again">Làm lại</button></div>`;
+  $('#again').onclick = again;
+}
+
+function flash(){
+  let deck = shuffle(pool()), i = 0, known = 0;
+  const draw = () => {
+    if (i >= deck.length) return finish(known, deck.length, 'flash', flash);
+    const w = deck[i];
+    stage().innerHTML = scoreBar(i, deck.length, known, '<span>Bấm thẻ để lật · phím Space</span>') + `
+    <div class="flash"><div class="flash-in" id="fc">
+      <div class="face"><div class="big">${esc(w.hz)}</div><div class="note">Phần ${w.pn}${w.star ? ' · ★' : ''}</div>${spk(w.hz)}</div>
+      <div class="face back"><div class="hz" style="font-size:1.6rem;font-weight:700">${esc(w.hz)} <span style="color:var(--seal);font-family:var(--body);font-size:1.1rem">${esc(w.py)}</span></div><div style="font-weight:600">${esc(w.m)}</div><div class="note">${hzWrap(w.pos)}</div><div class="coll" style="justify-content:center">${w.cum.slice(0, 3).map(c => `<span>${hzWrap(c)}</span>`).join('')}</div></div>
+    </div></div>
+    <div class="nav-pn" style="justify-content:center"><button class="btn" id="f-no">Chưa nhớ</button><button class="btn pri" id="f-yes">Đã nhớ</button></div>`;
+    $('#fc').onclick = e => { if (!e.target.closest('[data-say]')) $('#fc').classList.toggle('flip'); };
+    $('#f-no').onclick = () => { deck.push(w); i++; if (deck.length > pool().length * 2) deck.pop(); draw(); };
+    $('#f-yes').onclick = () => { known++; i++; draw(); };
+  };
+  draw();
+}
+function runMC(items, key, again, hzOpts){
+  let i = 0, right = 0;
+  const draw = () => {
+    if (i >= items.length) return finish(right, items.length, key, again);
+    stage().innerHTML = scoreBar(i, items.length, right) + mcHTML(items[i], { num: i + 1 }) + `<div class="nav-pn" style="justify-content:flex-end"><button class="btn pri" id="nx" disabled>Câu tiếp →</button></div>`;
+    stage().addEventListener('answered', function h(e){ stage().removeEventListener('answered', h); if (e.detail.ok) right++; $('#nx').disabled = false; }, { once: true });
+    $('#nx').onclick = () => { i++; draw(); };
+  };
+  draw();
+}
+function quiz(){
+  const pn = state.filter === 'all' ? null : PARTS.indexOf(state.filter) + 1;
+  const items = shuffle(DATA.bank.filter(q => !pn || q.p === pn));
+  const n = state.filter === 'all' ? 30 : items.length;
+  runMC(items.slice(0, n), 'quiz', quiz);
+}
+function cloze(){
+  const ws = pool(), items = [];
+  ws.forEach(w => {
+    const sents = w.vd.concat(w.dich.map(d => d[1]));
+    sents.forEach(s => { if (!s.includes(w.hz)) return;
+      const others = shuffle((ws.length >= 4 ? ws : ALL).filter(x => x.hz !== w.hz && !s.includes(x.hz))).slice(0, 3).map(x => x.hz);
+      items.push({ q: s.replace(w.hz, '______'), o: [w.hz].concat(others), a: 0, e: `Đáp án: ${w.hz} (${w.py}) — ${w.m}` }); });
+  });
+  runMC(shuffle(items).slice(0, 20), 'cloze', cloze);
+}
+function match(){
+  let pairs = shuffle(pool()).slice(0, 6), sel = null, done = 0, miss = 0, t0 = Date.now();
+  const tiles = shuffle(pairs.flatMap((w, k) => [{ k, t: w.hz, hz: 1 }, { k, t: w.m }]));
+  stage().innerHTML = `<div class="score"><span>Đã ghép <b id="mdone">0</b>/6</span><span>Sai <b id="mmiss">0</b></span><button class="btn ghost" id="mre">Ván mới</button></div>
+    <div class="match">${tiles.map((x, i) => `<button class="tile${x.hz ? ' hzt' : ''}" data-k="${x.k}" data-i="${i}">${esc(x.t)}</button>`).join('')}</div>`;
+  $('#mre').onclick = match;
+  stage().querySelectorAll('.tile').forEach(b => b.onclick = () => {
+    if (b.classList.contains('done') || b === sel) return;
+    if (!sel) { sel = b; b.classList.add('sel'); if (b.classList.contains('hzt')) say(b.textContent); return; }
+    const a = sel; sel = null; a.classList.remove('sel');
+    if (a.dataset.k === b.dataset.k && a.classList.contains('hzt') !== b.classList.contains('hzt')) {
+      a.classList.add('done'); b.classList.add('done'); done++; $('#mdone').textContent = done;
+      if (done === 6) setTimeout(() => { const s = Math.round((Date.now() - t0) / 1000); stage().insertAdjacentHTML('beforeend', `<div class="fb good" style="margin-top:14px">Hoàn thành trong ${s} giây, sai ${miss} lần. <button class="btn" id="mre2">Chơi ván mới</button></div>`); $('#mre2').onclick = match; }, 200);
+    } else { miss++; $('#mmiss').textContent = miss; a.classList.add('err'); b.classList.add('err'); setTimeout(() => { a.classList.remove('err'); b.classList.remove('err'); }, 500); }
+  });
+}
+function order(){
+  const pn = state.filter;
+  const segs = DATA.orderSeg.map(t => ({ type: 'order', tokens: t, e: '' }));
+  const words = DATA.orderWord.map(t => ({ type: 'order', tokens: t, e: '' }));
+  let items = shuffle(segs.concat(words));
+  if (pn !== 'all') { const hz = pool().map(w => w.hz); const f = items.filter(x => hz.some(h => x.tokens.join('').includes(h))); if (f.length >= 3) items = f; }
+  runMC(items.slice(0, 12), 'order', order);
+}
+function listen(){
+  const ws = pool();
+  const items = shuffle(ws).slice(0, Math.min(12, ws.length)).map(w => {
+    const others = shuffle((ws.length >= 4 ? ws : ALL).filter(x => x.hz !== w.hz)).slice(0, 3).map(x => x.hz);
+    return { q: canSpeak ? `[[say:${w.hz}]]` : `Pinyin: ${w.py}`, o: [w.hz].concat(others), a: 0, e: `${w.hz} ${w.py} — ${w.m}`, hz: w.hz };
+  });
+  let i = 0, right = 0;
+  const draw = () => {
+    if (i >= items.length) return finish(right, items.length, 'listen', listen);
+    const x = items[i];
+    stage().innerHTML = scoreBar(i, items.length, right) + (canSpeak ? '' : '<p class="note">Thiết bị này không có giọng đọc, nên trò chơi hiển thị pinyin thay cho âm thanh.</p>') +
+      mcHTML(Object.assign({}, x, { q: canSpeak ? 'Nghe và chọn chữ Hán đúng:' : x.q }), { num: i + 1 }) +
+      `<div class="nav-pn">${canSpeak ? `<button class="btn" id="rep">▶ Nghe lại</button>` : '<span></span>'}<button class="btn pri" id="nx" disabled>Câu tiếp →</button></div>`;
+    if (canSpeak) { $('#rep').onclick = () => say(x.hz); setTimeout(() => say(x.hz), 250); }
+    stage().addEventListener('answered', e => { if (e.detail.ok) right++; $('#nx').disabled = false; }, { once: true });
+    $('#nx').onclick = () => { i++; draw(); };
+  };
+  draw();
+}
+let speedTimer = null;
+function speed(){
+  clearInterval(speedTimer);
+  stage().innerHTML = `<div class="speed"><h2>Đấu nhanh 60 giây</h2><p class="note">Mỗi lượt hiện một chữ Hán và một nghĩa. Bấm <b>Đúng</b> nếu nghĩa khớp, <b>Sai</b> nếu không khớp. Phím ← = Sai, → = Đúng.</p><p class="note">Kỷ lục trên máy này (${filterLabel()}): ${store.get('speed-' + state.filter, 0)} điểm</p><button class="btn pri" id="sgo">Bắt đầu</button></div>`;
+  $('#sgo').onclick = () => {
+    const ws = pool().length >= 4 ? pool() : ALL; let left = 60, pts = 0, cnt = 0, cur;
+    const next = () => { const w = ws[Math.floor(Math.random() * ws.length)]; const ok = Math.random() < .5; const m = ok ? w.m : shuffle(ws.filter(x => x.hz !== w.hz))[0].m; cur = { ok };
+      stage().innerHTML = `<div class="score"><span>⏱ <b id="sl">${left}</b> giây</span><span>Điểm <b>${pts}</b>/${cnt}</span></div><div class="speed"><div class="big">${esc(w.hz)}</div><div class="m">${esc(m)}</div><div class="btns"><button class="btn" id="sno">✗ Sai</button><button class="btn pri" id="syes">✓ Đúng</button></div></div>`;
+      $('#sno').onclick = () => ans(false); $('#syes').onclick = () => ans(true); };
+    const ans = v => { cnt++; if (v === cur.ok) pts++; next(); };
+    const end = () => { clearInterval(speedTimer); document.removeEventListener('keydown', key); if (pts > store.get('speed-' + state.filter, 0)) store.set('speed-' + state.filter, pts);
+      stage().innerHTML = `<div class="speed"><h2>Hết giờ!</h2><p style="font-size:1.2rem">Em được <b>${pts}</b> điểm trên ${cnt} lượt.</p><button class="btn pri" id="sgo2">Chơi lại</button></div>`; $('#sgo2').onclick = speed; };
+    const key = e => { if (!$('#syes')) return; if (e.key === 'ArrowRight') ans(true); if (e.key === 'ArrowLeft') ans(false); };
+    document.addEventListener('keydown', key);
+    speedTimer = setInterval(() => { left--; const el = $('#sl'); if (el) el.textContent = left; if (left <= 0 || state.game !== 'speed' || state.mode !== 'review') end(); }, 1000);
+    next();
+  };
+}
+function trans(){
+  const list = shuffle(pool().flatMap(w => w.dich.map(d => ({ w, d }))));
+  let i = 0;
+  const draw = () => {
+    const x = list[i % list.length];
+    stage().innerHTML = `<div class="score"><span>Câu <b>${i + 1}</b>/${list.length}</span><span>Từ trọng tâm: <span class="hz" style="color:var(--seal);font-size:1.1rem">${esc(x.w.hz)}</span> ${esc(x.w.py)} — ${esc(x.w.m)}</span></div>
+    ${trBox(x.d[0], x.d[1], 'trr-' + i)}<div class="nav-pn"><button class="btn" id="tp" ${i === 0 ? 'disabled' : ''}>← Câu trước</button><button class="btn pri" id="tn">Câu tiếp →</button></div>`;
+    $('#tp').onclick = () => { i--; draw(); }; $('#tn').onclick = () => { i++; draw(); };
+  };
+  draw();
+}
+function gram(){
+  const parts = state.filter === 'all' ? PARTS : [state.filter];
+  const items = parts.flatMap(p => DATA.gex[p].concat((DATA.gs[p] || []).flatMap(c => c.t)));
+  runMC(shuffle(items), 'gram', gram);
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-say],.hidden-ans'); if (!t) return;
+  if (t.classList.contains('hidden-ans')) { t.classList.toggle('show'); return; }
+  if (t.dataset.say) { say(t.dataset.say); return; }
+  if (t.dataset.fold || t.id === 'sidetog') { toggleSide(); return; }
+  if (t.dataset.go) { go(t.dataset.go); return; }
+  if (t.dataset.mode) { go(t.dataset.mode === 'teach' ? (state.part === 'overview' ? 'teach-overview' : `teach-${state.part}-${state.tab}`) : 'review-' + state.game); return; }
+  if (t.dataset.filter) { state.filter = t.dataset.filter; store.set('filter', state.filter); render(); return; }
+  if (t.dataset.act) { handleTr(t); return; }
+  if (t.classList.contains('opt')) { onMC(t); return; }
+  if (t.classList.contains('tok')) { onTok(t); return; }
+  if (t.dataset.ord) { onOrd(t); return; }
+  if (t.dataset.tv) { textView[t.dataset.tv] = !textView[t.dataset.tv]; store.set(t.dataset.tv, textView[t.dataset.tv]); render(true); return; }
+  if (t.dataset.sayall) { say(DATA[state.part].text.lines.map(l => l[1]).join('')); return; }
+});
+document.addEventListener('keydown', e => {
+  if (/TEXTAREA|INPUT/.test(document.activeElement.tagName)) return;
+  if (state.mode === 'teach' && state.tab === 'vocab' && state.part !== 'overview') {
+    const n = DATA[state.part].words.length;
+    if (e.key === 'ArrowRight' && state.word < n - 1) go(`teach-${state.part}-vocab-${state.word + 1}`);
+    if (e.key === 'ArrowLeft' && state.word > 0) go(`teach-${state.part}-vocab-${state.word - 1}`);
+  }
+  if (state.mode === 'review' && state.game === 'flash' && e.key === ' ' && $('#fc')) { e.preventDefault(); $('#fc').classList.toggle('flip'); }
+});
+let fs = store.get('fs', 16);
+const applyFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
+$('#fs-up').onclick = () => { fs = Math.min(24, fs + 2); store.set('fs', fs); applyFs(); };
+$('#fs-dn').onclick = () => { fs = Math.max(14, fs - 2); store.set('fs', fs); applyFs(); };
+applyFs();
+state.filter = store.get('filter', 'all');
+if (!PARTS.includes(state.filter)) state.filter = 'all';
+document.getElementById('seal').textContent = DATA.meta.seal;
+document.getElementById('brand-zh').textContent = DATA.meta.zh;
+document.getElementById('brand-vn').textContent = 'HSK 4 · Bài ' + DATA.meta.num + ' · ' + DATA.meta.vn;
+applySide();
+parseHash();
+render();
+</script>
+
+</body></html>
